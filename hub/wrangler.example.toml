@@ -1,0 +1,54 @@
+# Copy this file to wrangler.toml (git-ignored) and fill in your own D1 ids:
+#   cp wrangler.example.toml wrangler.toml
+#
+# Create one D1 database per environment and paste each printed id below:
+#   npx wrangler d1 create taskhub-dev
+#   npx wrangler d1 create taskhub
+#   npx wrangler d1 create taskhub-drill
+#
+# Apply migrations, then deploy:
+#   npx wrangler d1 migrations apply DB --remote            # dev (default env)
+#   npx wrangler d1 migrations apply DB --remote --env production
+#   npm run deploy:dev      # uses wrangler.toml
+#   npm run deploy:prod
+#
+# The tests (npm test) do not need real ids. They read wrangler.toml if it
+# exists and fall back to this file otherwise.
+
+name = "taskhub-dev"
+main = "src/index.ts"
+compatibility_date = "2026-08-22"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Default env = dev database.
+[[d1_databases]]
+binding = "DB"
+database_name = "taskhub-dev"
+database_id = "<your-d1-database-id>"
+migrations_dir = "migrations"
+
+[env.production]
+name = "taskhub"
+
+[env.production.triggers]
+crons = ["*/5 * * * *"]
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "taskhub"
+database_id = "<your-d1-database-id>"
+migrations_dir = "migrations"
+
+[env.drill]
+name = "taskhub-drill"
+
+[env.drill.triggers]
+crons = ["*/5 * * * *"]
+
+[[env.drill.d1_databases]]
+binding = "DB"
+database_name = "taskhub-drill"
+database_id = "<your-d1-database-id>"
+migrations_dir = "migrations"

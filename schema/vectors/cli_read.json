@@ -1,0 +1,344 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "argv": [
+    "ls"
+   ],
+   "out": "#012  med  -           2hr     2026-11-20 Café résumé ✓\n#0007 high working     -       2026-11-25 No code yet\n#003  high todo        1hr     2026-12-01 Renew passport\n#002  med  todo        -       2026-12-01 Fix bus timetable parser\n#001  low  idea        30min              Look into cheaper VPS\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-s",
+    "all"
+   ],
+   "out": "#004  med  todo        1hr     2026-01-05 Old finished thing\n#012  med  -           2hr     2026-11-20 Café résumé ✓\n#0007 high working     -       2026-11-25 No code yet\n#003  high todo        1hr     2026-12-01 Renew passport\n#002  med  todo        -       2026-12-01 Fix bus timetable parser\n#001  low  idea        30min              Look into cheaper VPS\n#005  -    idea        -                  Dropped idea VPS\n#007  med  todo        -                  No status\n#1000 low  backlog     1day               Big code\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-s",
+    "done"
+   ],
+   "out": "#004  med  todo        1hr     2026-01-05 Old finished thing\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-s",
+    "dropped"
+   ],
+   "out": "#005  -    idea        -                  Dropped idea VPS\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-s",
+    "closed"
+   ],
+   "out": "#1000 low  backlog     1day               Big code\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "--section",
+    "todo"
+   ],
+   "out": "#003  high todo        1hr     2026-12-01 Renew passport\n#002  med  todo        -       2026-12-01 Fix bus timetable parser\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "--section",
+    "idea"
+   ],
+   "out": "#001  low  idea        30min              Look into cheaper VPS\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-q",
+    "vps"
+   ],
+   "out": "#001  low  idea        30min              Look into cheaper VPS\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-q",
+    "VPS",
+    "-s",
+    "all"
+   ],
+   "out": "#001  low  idea        30min              Look into cheaper VPS\n#005  -    idea        -                  Dropped idea VPS\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-s",
+    "all",
+    "--section",
+    "todo",
+    "-q",
+    "fix"
+   ],
+   "out": "#002  med  todo        -       2026-12-01 Fix bus timetable parser\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-q",
+    "nomatch"
+   ],
+   "out": "(none)\n"
+  },
+  {
+   "argv": [
+    "ls",
+    "-q",
+    "café"
+   ],
+   "out": "#012  med  -           2hr     2026-11-20 Café résumé ✓\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#003"
+   ],
+   "out": "#003  high todo        1hr     2026-12-01 Renew passport\nstatus: active\nprofile: home\nBring photos.\nForm 4.\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#003",
+    "--body",
+    "10"
+   ],
+   "out": "#003  high todo        1hr     2026-12-01 Renew passport\nstatus: active\nprofile: home\nBring phot\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#003",
+    "--body",
+    "0"
+   ],
+   "out": "#003  high todo        1hr     2026-12-01 Renew passport\nstatus: active\nprofile: home\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#001"
+   ],
+   "out": "#001  low  idea        30min              Look into cheaper VPS\nstatus: active\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#001",
+    "--body",
+    "10"
+   ],
+   "out": "#001  low  idea        30min              Look into cheaper VPS\nstatus: active\nxxxxxxxxxx\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#001",
+    "--body",
+    "0"
+   ],
+   "out": "#001  low  idea        30min              Look into cheaper VPS\nstatus: active\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#002"
+   ],
+   "out": "#002  med  todo        -       2026-12-01 Fix bus timetable parser\nstatus: active\ndone_when: tests green\nnext_action: read feed\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#002",
+    "--body",
+    "10"
+   ],
+   "out": "#002  med  todo        -       2026-12-01 Fix bus timetable parser\nstatus: active\ndone_when: tests green\nnext_action: read feed\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#002",
+    "--body",
+    "0"
+   ],
+   "out": "#002  med  todo        -       2026-12-01 Fix bus timetable parser\nstatus: active\ndone_when: tests green\nnext_action: read feed\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#004"
+   ],
+   "out": "#004  med  todo        1hr     2026-01-05 Old finished thing\nstatus: done\ncompleted_on: 2026-01-06\ndone.\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#004",
+    "--body",
+    "10"
+   ],
+   "out": "#004  med  todo        1hr     2026-01-05 Old finished thing\nstatus: done\ncompleted_on: 2026-01-06\ndone.\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#004",
+    "--body",
+    "0"
+   ],
+   "out": "#004  med  todo        1hr     2026-01-05 Old finished thing\nstatus: done\ncompleted_on: 2026-01-06\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#005"
+   ],
+   "out": "#005  -    idea        -                  Dropped idea VPS\nstatus: dropped\nremind: 2026-10-20T09:00:00.000Z\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#005",
+    "--body",
+    "10"
+   ],
+   "out": "#005  -    idea        -                  Dropped idea VPS\nstatus: dropped\nremind: 2026-10-20T09:00:00.000Z\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#005",
+    "--body",
+    "0"
+   ],
+   "out": "#005  -    idea        -                  Dropped idea VPS\nstatus: dropped\nremind: 2026-10-20T09:00:00.000Z\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#012"
+   ],
+   "out": "#012  med  -           2hr     2026-11-20 Café résumé ✓\nstatus: active\nlast_worked: 2026-11-01T10:00:00.000Z\nupdated: 2026-11-02T10:00:00.000Z\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#012",
+    "--body",
+    "10"
+   ],
+   "out": "#012  med  -           2hr     2026-11-20 Café résumé ✓\nstatus: active\nlast_worked: 2026-11-01T10:00:00.000Z\nupdated: 2026-11-02T10:00:00.000Z\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#012",
+    "--body",
+    "0"
+   ],
+   "out": "#012  med  -           2hr     2026-11-20 Café résumé ✓\nstatus: active\nlast_worked: 2026-11-01T10:00:00.000Z\nupdated: 2026-11-02T10:00:00.000Z\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "01000000000000000000000007"
+   ],
+   "out": "#0007 high working     -       2026-11-25 No code yet\nstatus: active\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "01000000000000000000000007",
+    "--body",
+    "10"
+   ],
+   "out": "#0007 high working     -       2026-11-25 No code yet\nstatus: active\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "01000000000000000000000007",
+    "--body",
+    "0"
+   ],
+   "out": "#0007 high working     -       2026-11-25 No code yet\nstatus: active\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#1000"
+   ],
+   "out": "#1000 low  backlog     1day               Big code\nstatus: closed\nmulti\n\nline\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#1000",
+    "--body",
+    "10"
+   ],
+   "out": "#1000 low  backlog     1day               Big code\nstatus: closed\nmulti\n\nlin\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#1000",
+    "--body",
+    "0"
+   ],
+   "out": "#1000 low  backlog     1day               Big code\nstatus: closed\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#007"
+   ],
+   "out": "#007  med  todo        -                  No status\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#007",
+    "--body",
+    "10"
+   ],
+   "out": "#007  med  todo        -                  No status\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "#007",
+    "--body",
+    "0"
+   ],
+   "out": "#007  med  todo        -                  No status\n\n"
+  },
+  {
+   "argv": [
+    "show",
+    "3"
+   ],
+   "out": "#003  high todo        1hr     2026-12-01 Renew passport\nstatus: active\nprofile: home\nBring photos.\nForm 4.\n"
+  },
+  {
+   "argv": [
+    "show",
+    "003"
+   ],
+   "out": "#003  high todo        1hr     2026-12-01 Renew passport\nstatus: active\nprofile: home\nBring photos.\nForm 4.\n"
+  }
+ ]
+}

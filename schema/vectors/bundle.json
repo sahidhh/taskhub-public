@@ -1,0 +1,1788 @@
+{
+  "version": 1,
+  "names": {
+    "accept": [
+      "PLAN.md",
+      "tasks/T001-x.md",
+      "a/b/c/d.md",
+      "notes_1.v2.md",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "console.md",
+      "aux-notes.md",
+      "COM10.md",
+      "LPT0.md",
+      "tasks/CONX.md",
+      "a.b"
+    ],
+    "reject": [
+      "",
+      "../x",
+      "/x",
+      "a//b",
+      ".h",
+      "a/../b",
+      "a/b/c/d/e.md",
+      "a/",
+      "a\u0000b",
+      "a\b",
+      "é.md",
+      "x y.md",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "CON",
+      "con.md",
+      "Nul.txt",
+      "PRN",
+      "aux",
+      "tasks/COM1.md",
+      "a/LPT9.txt",
+      "COM9.x.y",
+      "a.",
+      "tasks/x./y.md",
+      "a "
+    ]
+  },
+  "tier3": [
+    {"name": "T008 given spec_path wins over the Spec line", "spec_path": "docs/spec.md", "files": [{"name": "PLAN.md", "text": "Spec: other.md\n\n- S1 - hello\n"}], "expect": {"manifest": {"layout": "tier3", "spec_path": "docs/spec.md", "steps": [{"n": 1, "title": "hello", "files": [], "gate": null, "model": null, "requirements": []}]}}},
+    {"name": "T008 bad given spec_path is bad_name on spec_path", "spec_path": "../x", "files": [{"name": "PLAN.md", "text": "Spec: other.md\n\n- S1 - hello\n"}], "expect": {"problems": [{"file": "spec_path", "line": 0, "code": "bad_name"}]}},
+    {
+      "name": "AC-006-1 skill template fixture",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan: <feature>\nSpec: docs/features/plan-bundles/spec.md  (rev/commit <sha>)\n\n- S1 - <title> (T001)\n- S2 - <title> (T002+T003)\n- S3 - <title> (T004) gate: G4\n\n## Notes\nOnly what a step needs and the spec does not say: order reasons, G4 approval conditions, rollback for migrations.\n"
+        },
+        {
+          "name": "tasks/T001-short-name.md",
+          "text": "---\nid: T001\ntitle: <title>\nstatus: pending          # pending | done | failed\ngate: G2\ntier: sr\nmodel: claude:sonnet     # optional runner:model override; must be in the box allow.json\ndependencies: []\nrequirements: [REQ-F001]\nallowed_files: [src/..., tests/...]\n---\n# Objective\nOne outcome. Spec: §4.2.\n# Inputs\nExact files, interfaces, tests to update, constraints.\n# Acceptance criteria\n- [ ] AC-001-1 (blocking) ... include a negative case\n# Verification\nExact commands + expected result (real entry point if runtime changes).\n"
+        },
+        {
+          "name": "tasks/T002-b.md",
+          "text": "---\nid: T002\ntitle: <title>\nstatus: pending          # pending | done | failed\ngate: G2\ntier: sr\nmodel: claude:sonnet     # optional runner:model override; must be in the box allow.json\ndependencies: []\nrequirements: [REQ-F003]\nallowed_files: [src/..., tests/...]\n---\n# Objective\nOne outcome. Spec: §4.2.\n# Inputs\nExact files, interfaces, tests to update, constraints.\n# Acceptance criteria\n- [ ] AC-001-1 (blocking) ... include a negative case\n# Verification\nExact commands + expected result (real entry point if runtime changes).\n"
+        },
+        {
+          "name": "tasks/T003-c.md",
+          "text": "---\nid: T003\ntitle: <title>\nstatus: pending          # pending | done | failed\ngate: G2\ntier: sr\nmodel: claude:sonnet     # optional runner:model override; must be in the box allow.json\ndependencies: []\nrequirements: [REQ-F003, REQ-F002]\nallowed_files: [src/..., tests/...]\n---\n# Objective\nOne outcome. Spec: §4.2.\n# Inputs\nExact files, interfaces, tests to update, constraints.\n# Acceptance criteria\n- [ ] AC-001-1 (blocking) ... include a negative case\n# Verification\nExact commands + expected result (real entry point if runtime changes).\n"
+        },
+        {
+          "name": "tasks/T004-d.md",
+          "text": "---\nid: T004\ntitle: <title>\nstatus: pending          # pending | done | failed\ngate: G2\ntier: sr\nmodel: claude:sonnet     # optional runner:model override; must be in the box allow.json\ndependencies: []\nrequirements: [REQ-F004]\nallowed_files: [src/..., tests/...]\n---\n# Objective\nOne outcome. Spec: §4.2.\n# Inputs\nExact files, interfaces, tests to update, constraints.\n# Acceptance criteria\n- [ ] AC-001-1 (blocking) ... include a negative case\n# Verification\nExact commands + expected result (real entry point if runtime changes).\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": "docs/features/plan-bundles/spec.md",
+          "steps": [
+            {
+              "n": 1,
+              "title": "<title>",
+              "files": [
+                "tasks/T001-short-name.md"
+              ],
+              "gate": null,
+              "model": "claude:sonnet",
+              "requirements": [
+                "REQ-F001"
+              ]
+            },
+            {
+              "n": 2,
+              "title": "<title>",
+              "files": [
+                "tasks/T002-b.md",
+                "tasks/T003-c.md"
+              ],
+              "gate": null,
+              "model": "claude:sonnet",
+              "requirements": [
+                "REQ-F002",
+                "REQ-F003"
+              ]
+            },
+            {
+              "n": 3,
+              "title": "<title>",
+              "files": [
+                "tasks/T004-d.md"
+              ],
+              "gate": "G4",
+              "model": "claude:sonnet",
+              "requirements": [
+                "REQ-F004"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-006-1 two-task step with line gate G4",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - both (T002+T003) gate: G4\n"
+        },
+        {
+          "name": "tasks/T002-b.md",
+          "text": "---\nid: T002\nrequirements: [REQ-F009]\n---\n# Objective\n"
+        },
+        {
+          "name": "tasks/T003-c.md",
+          "text": "---\nid: T003\nrequirements: [REQ-F001, REQ-F009]\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "both",
+              "files": [
+                "tasks/T002-b.md",
+                "tasks/T003-c.md"
+              ],
+              "gate": "G4",
+              "model": null,
+              "requirements": [
+                "REQ-F001",
+                "REQ-F009"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-006-2 line G2 and task G3 give G3",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001) gate: G2\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\ngate: G3\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "a",
+              "files": [
+                "tasks/T001-x.md"
+              ],
+              "gate": "G3",
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-006-2 line G4 and task G3 give G4",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001) gate: G4\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\ngate: G3\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "a",
+              "files": [
+                "tasks/T001-x.md"
+              ],
+              "gate": "G4",
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-006-2 G1 and G2 only give null",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001) gate: G1\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\ngate: G2\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "a",
+              "files": [
+                "tasks/T001-x.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-006-3 13 steps",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - s1\n- S2 - s2\n- S3 - s3\n- S4 - s4\n- S5 - s5\n- S6 - s6\n- S7 - s7\n- S8 - s8\n- S9 - s9\n- S10 - s10\n- S11 - s11\n- S12 - s12\n- S13 - s13\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "PLAN.md",
+            "line": 0,
+            "code": "too_many_steps"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-3 no steps",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan: x\n\nprose only\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "PLAN.md",
+            "line": 0,
+            "code": "no_steps"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-3 bad step line gives a plan code, not no_steps",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 -x\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "PLAN.md",
+            "line": 0,
+            "code": "bad_line"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-4 missing task file",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# P\n- S1 - a (T009)\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "PLAN.md",
+            "line": 2,
+            "code": "missing_task_file"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-4 two task files for one ref",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001)\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\n---\n# Objective\n"
+        },
+        {
+          "name": "tasks/T001-y.md",
+          "text": "---\nid: T001\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "PLAN.md",
+            "line": 1,
+            "code": "missing_task_file"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-4 bad line gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001) gate: G9\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "PLAN.md",
+            "line": 1,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-4 bad task gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001)\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\ngate: G9\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T001-x.md",
+            "line": 3,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-4 model conflict",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001+T002)\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\nmodel: claude:sonnet\n---\n# Objective\n"
+        },
+        {
+          "name": "tasks/T002-y.md",
+          "text": "---\nid: T002\nmodel: claude:opus\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T002-y.md",
+            "line": 3,
+            "code": "model_conflict"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-4 bad model",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001)\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\nmodel: a b\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T001-x.md",
+            "line": 3,
+            "code": "bad_model"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-4 model without runner",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "- S1 - a (T001)\n"
+        },
+        {
+          "name": "tasks/T001-x.md",
+          "text": "---\nid: T001\nmodel: sonnet\n---\n# Objective\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T001-x.md",
+            "line": 3,
+            "code": "bad_model"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-006-5 Spec line sets spec_path",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\nSpec: docs/x.md  (rev abc)\n- S1 - a\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": "docs/x.md",
+          "steps": [
+            {
+              "n": 1,
+              "title": "a",
+              "files": [],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-006-5 Spec line with a bad name",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\nSpec: ../x\n- S1 - a\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "PLAN.md",
+            "line": 2,
+            "code": "bad_name"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 demo-scraper task file gate_level 4 gives G4",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 4\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "cleanup",
+              "files": [
+                "tasks/T012-bloat-cleanup.md"
+              ],
+              "gate": "G4",
+              "model": null,
+              "requirements": [
+                "REQ-F011"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 gate_level 3 alone gives G3",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 3\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "cleanup",
+              "files": [
+                "tasks/T012-bloat-cleanup.md"
+              ],
+              "gate": "G3",
+              "model": null,
+              "requirements": [
+                "REQ-F011"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 gate_level 1 gives null gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 1\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "cleanup",
+              "files": [
+                "tasks/T012-bloat-cleanup.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": [
+                "REQ-F011"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 gate_level 2 gives null gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 2\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "cleanup",
+              "files": [
+                "tasks/T012-bloat-cleanup.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": [
+                "REQ-F011"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 gate_level 0 gives null gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 0\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "cleanup",
+              "files": [
+                "tasks/T012-bloat-cleanup.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": [
+                "REQ-F011"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 gate G2 and gate_level 4: higher wins",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate: G2\ngate_level: 4\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "cleanup",
+              "files": [
+                "tasks/T012-bloat-cleanup.md"
+              ],
+              "gate": "G4",
+              "model": null,
+              "requirements": [
+                "REQ-F011"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 gate G4 and gate_level 1: higher wins",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate: G4\ngate_level: 1\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "cleanup",
+              "files": [
+                "tasks/T012-bloat-cleanup.md"
+              ],
+              "gate": "G4",
+              "model": null,
+              "requirements": [
+                "REQ-F011"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 gate_level with a trailing comment",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 4  # sr only\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier3",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "cleanup",
+              "files": [
+                "tasks/T012-bloat-cleanup.md"
+              ],
+              "gate": "G4",
+              "model": null,
+              "requirements": [
+                "REQ-F011"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 gate_level \"5\" is bad_gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 5\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T012-bloat-cleanup.md",
+            "line": 5,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 gate_level \"-1\" is bad_gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: -1\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T012-bloat-cleanup.md",
+            "line": 5,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 gate_level \"x\" is bad_gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: x\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T012-bloat-cleanup.md",
+            "line": 5,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 gate_level \"G3\" is bad_gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: G3\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T012-bloat-cleanup.md",
+            "line": 5,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 gate_level \"3.5\" is bad_gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 3.5\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T012-bloat-cleanup.md",
+            "line": 5,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 gate_level \"03\" is bad_gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: 03\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T012-bloat-cleanup.md",
+            "line": 5,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 gate_level \"\" is bad_gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate_level: \npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T012-bloat-cleanup.md",
+            "line": 5,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 bad gate_level next to a good gate is still bad_gate",
+      "files": [
+        {
+          "name": "PLAN.md",
+          "text": "# Plan\n\n- S1 - cleanup (T012)\n"
+        },
+        {
+          "name": "tasks/T012-bloat-cleanup.md",
+          "text": "---\nid: T012\ntitle: Bloat cleanup\nstatus: pending\ngate: G4\ngate_level: 9\npriority: high\nagent: {role: database, tier: sr, fallback: agent_default}\ndependencies: []\nrequirements: [REQ-F011]\n---\n# Objective\n...\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "tasks/T012-bloat-cleanup.md",
+            "line": 6,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    }
+  ],
+  "tier2": [
+    {
+      "name": "AC-008-1 to-tickets output fixture, unedited",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-first.md",
+          "text": "# 01: First slice\n\n**What to build:** the end-to-end behaviour this ticket makes work.\n\n**Blocked by:** None (can start immediately)\n\n**Status:** ready-for-agent\n\n- [ ] Acceptance criterion 1\n- [ ] Acceptance criterion 2\n"
+        },
+        {
+          "name": "issues/02-second.md",
+          "text": "# 02: Second slice\n\n**What to build:** the end-to-end behaviour this ticket makes work.\n\n**Blocked by:** 01 - First slice\n\n**Status:** ready-for-agent\n\n- [ ] Acceptance criterion 1\n- [ ] Acceptance criterion 2\n"
+        },
+        {
+          "name": "issues/03-third.md",
+          "text": "# 03: Third slice\n\n**What to build:** the end-to-end behaviour this ticket makes work.\n\n**Blocked by:** 01, 02\n\n**Status:** ready-for-agent\n\n- [ ] Acceptance criterion 1\n- [ ] Acceptance criterion 2\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "First slice",
+              "files": [
+                "issues/01-first.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 2,
+              "title": "Second slice",
+              "files": [
+                "issues/02-second.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 3,
+              "title": "Third slice",
+              "files": [
+                "issues/03-third.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-1 steps in filename byte order",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/2-b.md",
+          "text": "# 2: B\n"
+        },
+        {
+          "name": "issues/10-a.md",
+          "text": "# 10: A\n"
+        },
+        {
+          "name": "issues/Z.md",
+          "text": "# Z\n"
+        },
+        {
+          "name": "issues/a.md",
+          "text": "# a\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "A",
+              "files": [
+                "issues/10-a.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 2,
+              "title": "B",
+              "files": [
+                "issues/2-b.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 3,
+              "title": "Z",
+              "files": [
+                "issues/Z.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 4,
+              "title": "a",
+              "files": [
+                "issues/a.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-1 no heading gives the filename without .md",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-plain.md",
+          "text": "just text\n"
+        },
+        {
+          "name": "issues/02-odd.md",
+          "text": "# Not numbered\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "01-plain",
+              "files": [
+                "issues/01-plain.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 2,
+              "title": "02-odd",
+              "files": [
+                "issues/02-odd.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-1 no issues",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues",
+            "line": 0,
+            "code": "no_steps"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-1 more than 12 issues",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: T\n"
+        },
+        {
+          "name": "issues/02-x.md",
+          "text": "# 02: T\n"
+        },
+        {
+          "name": "issues/03-x.md",
+          "text": "# 03: T\n"
+        },
+        {
+          "name": "issues/04-x.md",
+          "text": "# 04: T\n"
+        },
+        {
+          "name": "issues/05-x.md",
+          "text": "# 05: T\n"
+        },
+        {
+          "name": "issues/06-x.md",
+          "text": "# 06: T\n"
+        },
+        {
+          "name": "issues/07-x.md",
+          "text": "# 07: T\n"
+        },
+        {
+          "name": "issues/08-x.md",
+          "text": "# 08: T\n"
+        },
+        {
+          "name": "issues/09-x.md",
+          "text": "# 09: T\n"
+        },
+        {
+          "name": "issues/10-x.md",
+          "text": "# 10: T\n"
+        },
+        {
+          "name": "issues/11-x.md",
+          "text": "# 11: T\n"
+        },
+        {
+          "name": "issues/12-x.md",
+          "text": "# 12: T\n"
+        },
+        {
+          "name": "issues/13-x.md",
+          "text": "# 13: T\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues",
+            "line": 0,
+            "code": "too_many_steps"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-1 title over the name limit",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues/01-x.md",
+            "line": 1,
+            "code": "title_too_long"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-1 frontmatter gate, model, requirements",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-x.md",
+          "text": "---\ngate: G3\nmodel: claude:sonnet\nrequirements: [REQ-F002, REQ-F001]\n---\n# 01: X\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "X",
+              "files": [
+                "issues/01-x.md"
+              ],
+              "gate": "G3",
+              "model": "claude:sonnet",
+              "requirements": [
+                "REQ-F001",
+                "REQ-F002"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-1 bad gate and bad model",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-x.md",
+          "text": "---\ngate: G9\nmodel: nocolon\n---\n# 01: X\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues/01-x.md",
+            "line": 2,
+            "code": "bad_gate"
+          },
+          {
+            "file": "issues/01-x.md",
+            "line": 3,
+            "code": "bad_model"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-2 frontmatter dependencies only (numbers and filenames)",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-a.md",
+          "text": "# 01: A\n"
+        },
+        {
+          "name": "issues/02-b.md",
+          "text": "# 02: B\n"
+        },
+        {
+          "name": "issues/03-c.md",
+          "text": "---\ndependencies: [1, 02-b.md]\n---\n# 03: C\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "A",
+              "files": [
+                "issues/01-a.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 2,
+              "title": "B",
+              "files": [
+                "issues/02-b.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 3,
+              "title": "C",
+              "files": [
+                "issues/03-c.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-2 body Blocked by only",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-a.md",
+          "text": "# 01: A\n"
+        },
+        {
+          "name": "issues/02-b.md",
+          "text": "# 02: B\n\n**Blocked by:** 01\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "A",
+              "files": [
+                "issues/01-a.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 2,
+              "title": "B",
+              "files": [
+                "issues/02-b.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-2 both: frontmatter wins over a bad body line",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-a.md",
+          "text": "# 01: A\n"
+        },
+        {
+          "name": "issues/02-b.md",
+          "text": "---\ndependencies: [01]\n---\n# 02: B\n\n**Blocked by:** 09\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "A",
+              "files": [
+                "issues/01-a.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            },
+            {
+              "n": 2,
+              "title": "B",
+              "files": [
+                "issues/02-b.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-2 both: a bad frontmatter wins over a good body line",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-a.md",
+          "text": "# 01: A\n"
+        },
+        {
+          "name": "issues/02-b.md",
+          "text": "---\ndependencies: [05]\n---\n# 02: B\n\n**Blocked by:** 01\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues/02-b.md",
+            "line": 2,
+            "code": "dependency_order"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-2 None means no dependencies",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-a.md",
+          "text": "# 01: A\n\n**Blocked by:** None (can start immediately)\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "A",
+              "files": [
+                "issues/01-a.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-3 blocked by a later issue",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: X\n"
+        },
+        {
+          "name": "issues/02-y.md",
+          "text": "# 02: Y\n\n**Blocked by:** 05\n"
+        },
+        {
+          "name": "issues/05-z.md",
+          "text": "# 05: Z\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues/02-y.md",
+            "line": 3,
+            "code": "dependency_order"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-3 blocked by itself",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: X\n\n**Blocked by:** 01\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues/01-x.md",
+            "line": 3,
+            "code": "dependency_order"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-3 blocked by an unknown issue",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: X\n"
+        },
+        {
+          "name": "issues/02-y.md",
+          "text": "# 02: Y\n\n**Blocked by:** 07\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues/02-y.md",
+            "line": 3,
+            "code": "dependency_order"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-4 spec.md and spec_path together",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: X\n"
+        }
+      ],
+      "spec_path": "docs/spec.md",
+      "expect": {
+        "problems": [
+          {
+            "file": "spec.md",
+            "line": 0,
+            "code": "spec_conflict"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-4 neither spec.md nor spec_path",
+      "files": [
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: X\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "spec.md",
+            "line": 0,
+            "code": "missing_spec"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AC-008-4 spec_path alone",
+      "files": [
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: X\n"
+        }
+      ],
+      "spec_path": "docs/spec.md",
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": "docs/spec.md",
+          "steps": [
+            {
+              "n": 1,
+              "title": "X",
+              "files": [
+                "issues/01-x.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AC-008-4 spec_path with a bad name",
+      "files": [
+        {
+          "name": "issues/01-x.md",
+          "text": "# 01: X\n"
+        }
+      ],
+      "spec_path": "../x",
+      "expect": {
+        "problems": [
+          {
+            "file": "spec_path",
+            "line": 0,
+            "code": "bad_name"
+          }
+        ]
+      }
+    },
+    {
+      "name": "T016 tier2 issue gate_level 4 gives G4",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-first.md",
+          "text": "---\ngate_level: 4\n---\n# 01: First slice\n\n**Blocked by:** None\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "First slice",
+              "files": [
+                "issues/01-first.md"
+              ],
+              "gate": "G4",
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 tier2 issue gate G3 and gate_level 4: higher wins",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-first.md",
+          "text": "---\ngate: G3\ngate_level: 4\n---\n# 01: First slice\n\n**Blocked by:** None\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "First slice",
+              "files": [
+                "issues/01-first.md"
+              ],
+              "gate": "G4",
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 tier2 issue gate_level 2 gives null gate",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-first.md",
+          "text": "---\ngate_level: 2\n---\n# 01: First slice\n\n**Blocked by:** None\n"
+        }
+      ],
+      "expect": {
+        "manifest": {
+          "layout": "tier2",
+          "spec_path": null,
+          "steps": [
+            {
+              "n": 1,
+              "title": "First slice",
+              "files": [
+                "issues/01-first.md"
+              ],
+              "gate": null,
+              "model": null,
+              "requirements": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "T016 tier2 issue gate_level 7 is bad_gate",
+      "files": [
+        {
+          "name": "spec.md",
+          "text": "# Spec\nBuild it.\n"
+        },
+        {
+          "name": "issues/01-first.md",
+          "text": "---\nid: 1\ngate_level: 7\n---\n# 01: First slice\n\n**Blocked by:** None\n"
+        }
+      ],
+      "expect": {
+        "problems": [
+          {
+            "file": "issues/01-first.md",
+            "line": 3,
+            "code": "bad_gate"
+          }
+        ]
+      }
+    }
+  ]
+}

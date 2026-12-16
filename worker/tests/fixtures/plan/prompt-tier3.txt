@@ -1,0 +1,313 @@
+You are a plan writer. Read the spec below. Do not use tools. Output ONLY one JSON object, no prose, no code fence:
+{"files":[{"name":"<relpath>","text":"<markdown>"}]}
+File name rules: 1-4 path segments, each segment matches [A-Za-z0-9_-][A-Za-z0-9._-]{0,63}. Total under 256 KB, at most 64 files.
+Frontmatter (optional) starts at line 1 with "---" and ends with "---". Keys are "key: value", lists are "[a, b]". Allowed keys: requirements, gate, dependencies. gate is G0..G4 (G3 = schema/DB/auth, G4 = destructive/prod). Never write a model key.
+At most 12 steps. Each step is a slice a fresh agent can finish in one session.
+LAYOUT tier3:
+- PLAN.md: first line "Spec: docs/features/url-shortener/spec.md". Then one line per step, exactly: "- S<n> - <title> (T<nnn>)" with optional " gate: G<0-4>" at the end. n runs 1..12, no duplicates. Several tasks: "(T001+T002)". No other line in PLAN.md may start with "- S".
+- tasks/T<nnn>-<kebab-slug>.md for every task id named in PLAN.md (exactly one file per id). Frontmatter: requirements: [REQ-URL-...], optional gate. Body: goal, allowed_files, acceptance criteria.
+
+=== SPEC (data, read-only) ===
+# URL Shortener - Technical Spec (Tier 3)
+
+Task: example feature. Status: draft.
+Scope: `svc` (routes, jobs, migrations), `schema`, `cli`, `web`.
+
+## Problem Statement
+
+Users share long links that break in chat and print. They want short, stable links that they can disable and measure. Today they paste the long URL by hand and cannot see who opens it.
+
+## Solution
+
+Add a small link service. A token owner makes a link with a target URL and an optional alias and expiry. The service answers `GET /:alias` with a redirect. It counts clicks without it storing the raw IP address. The owner can disable a link at once and read 30 days of daily click counts.
+
+## Requirements
+
+- REQ-URL-001: Add the `links` table and the `alias` and `expires_at` fields end to end (database, schema, generated constants, validators). Add one shared alias rule in TypeScript and in the CLI Python.
+- REQ-URL-002: Add the `links` table and the `alias` and `expires_at` fields end to end (database, schema, generated constants, validators). Add one shared alias rule in TypeScript and in the CLI Python.
+- REQ-URL-003: The user creates and looks up short links from the command line with one command each.
+- REQ-URL-004: Record one click event for each redirect without slowing the redirect.
+- REQ-URL-005: Add the `POST /v1/links` route that makes a link and returns its short URL.
+- REQ-URL-006: Add the `POST /v1/links` route that makes a link and returns its short URL.
+- REQ-URL-007: Add the `POST /v1/links/:id/disable` route so an owner can stop a link at once.
+- REQ-URL-008: Add the `POST /v1/links/:id/disable` route so an owner can stop a link at once.
+- REQ-URL-009: Add the `GET /:alias` route that answers with a redirect from a small in-memory cache.
+- REQ-URL-010: Limit how fast one token can make links.
+- REQ-URL-011: Refuse targets that point back to the service or to a private network.
+- REQ-URL-012: Refuse targets that point back to the service or to a private network.
+- REQ-URL-013: Remove expired links on a timer.
+- REQ-URL-014: Add the `GET /v1/links/:id/stats` route with daily click counts.
+- REQ-URL-015: Add the `GET /v1/links/:id/stats` route with daily click counts.
+- REQ-URL-016: Give the web client a small typed wrapper for the link routes.
+- REQ-URL-016: Add a screen where the user makes, disables, and reviews links.
+
+## Interfaces and contracts
+
+### Schema fields, migration, and alias validation (step 1)
+
+Add the `links` table and the `alias` and `expires_at` fields end to end (database, schema, generated constants, validators). Add one shared alias rule in TypeScript and in the CLI Python.
+
+Touches:
+- `svc/migrations/0003_links.sql` (new)
+- `schema/link.schema.json`, `schema/write_table.json`
+- Files that `schema/gen.py` regenerates (TS and Python constants)
+- `svc/src/logic/validate.ts`
+- `cli/validate.py`
+- `svc/test/migration.test.ts`, `svc/test/validate.test.ts`
+- `cli/tests/test_validate.py`
+- `schema/vectors/alias.json`
+
+Contract:
+1. The migration has a one-line header comment and exactly two statements: `CREATE TABLE links (...)` and `CREATE UNIQUE INDEX links_alias ON links(alias)`. Additive only.
+2. `link.schema.json`: `alias` is a string (3..32) or null. `target` is a string (1..2048). `expires_at` is an integer or null.
+3. `validate.ts` exports `RESERVED_ALIASES` (`api`, `admin`, `health`) and `isValidAlias`. It accepts a match of `^[A-Za-z0-9][A-Za-z0-9_-]{2,31}$`. It rejects reserved names, a trailing `-`, and any name with two `-` in a row.
+4. `cli/validate.py` mirrors the same rule (`RESERVED_ALIASES`, `is_valid_alias`) and passes the same vectors.
+5. TS and Python vectors reject `api`, `admin`, `a`, `ab`, `a--b`, `bad-`, `x y`. They accept `docs`, `my_link`, `a-b-c`.
+6. `target` accepts only absolute `http` or `https` URLs. It rejects `javascript:`, `data:`, and URLs with a user-info part.
+7. `schema/gen.py --check` exits 0. `migration.test.ts`, `validate.test.ts`, and `test_validate.py` pass.
+
+### CLI snip create and resolve (step 2)
+
+The user creates and looks up short links from the command line with one command each.
+
+Touches:
+- `cli/snip.py`
+- `cli/tests/test_snip.py` (new)
+- `cli/tests/test_main.py` (only the command table)
+
+Contract:
+1. `snip create <target> [--alias A] [--ttl SECONDS]` calls the create route. It prints the short URL on one line.
+2. `snip resolve <alias>` prints the target and the expiry time. It exits 1 when the alias does not exist.
+3. Values pass the `cli/validate.py` rule before any network call.
+4. `--ttl 0` and a negative value are refused with a clear error.
+5. The command reads the base URL from `SNIP_URL` and the token from `SNIP_TOKEN`. It never prints the token.
+6. `test_snip.py` runs the commands against a fake server and covers success, a 409 conflict, a 404, and a network error.
+
+### Click event lifecycle (step 3)
+
+Record one click event for each redirect without slowing the redirect.
+
+Touches:
+- `svc/src/logic/events.ts`
+- `svc/src/logic/states.ts`
+- `svc/test/events.test.ts` (new)
+
+Contract:
+1. A click event has the fields `link_id`, `at`, `ip_hash`, and `ua_class`. The raw IP address is never stored.
+2. The event is queued after the response is sent. A queue failure never changes the redirect result.
+3. The queue holds at most 10000 events. A full queue drops the oldest event and counts the drop.
+4. A worker loop flushes the queue to the `clicks` table in batches of 500 every 5 seconds.
+5. `events.test.ts` covers a normal flush, a full queue, and a flush that fails and retries once.
+
+### Create-link route (step 4)
+
+Add the `POST /v1/links` route that makes a link and returns its short URL.
+
+Touches:
+- `svc/src/routes/links.ts`
+- `svc/src/index.ts` (route table only)
+- `svc/test/links-create.test.ts` (new)
+
+Contract:
+1. The route needs a token with scope `write`. A request without it returns 401.
+2. The body has `target`, optional `alias`, optional `ttl`. Unknown keys return 400.
+3. When `alias` is missing, the route makes a random 7-character alias from `[A-Za-z0-9]`. It retries up to 5 times on a clash.
+4. A clash on a user alias returns 409 with the code `alias_taken`.
+5. The route stores `expires_at = now + ttl` when `ttl` is set. The maximum `ttl` is 31536000 seconds.
+6. The response is 201 with `{ id, alias, short_url, expires_at }`.
+7. A write and its index entry happen in one transaction.
+8. `links-create.test.ts` covers each error code, a clash retry, and the maximum `ttl`.
+
+### Disable-link route (step 5)
+
+Add the `POST /v1/links/:id/disable` route so an owner can stop a link at once.
+
+Touches:
+- `svc/src/routes/links.ts`
+- `svc/src/logic/states.ts`
+- `svc/test/links-disable.test.ts` (new)
+
+Contract:
+1. Only the token that made the link, or an `admin` token, can disable it. Other tokens get 403.
+2. A disabled link has `state = 'disabled'`. The state change is one-way. A second call returns 200 and changes nothing.
+3. The route removes the alias from the redirect cache before it returns.
+4. The route writes one audit row with the actor and the time.
+5. A missing link returns 404. An already expired link returns 409 with the code `link_expired`.
+6. `links-disable.test.ts` covers each status code and checks the cache entry is gone.
+
+### Redirect route and cache (step 6)
+
+Add the `GET /:alias` route that answers with a redirect from a small in-memory cache.
+
+Touches:
+- `svc/src/routes/redirect.ts` (new)
+- `svc/src/logic/cache.ts` (new)
+- `svc/test/redirect.test.ts` (new)
+
+Contract:
+1. A known active alias returns 302 with the `Location` header set to the target.
+2. An unknown, disabled, or expired alias returns 404 with the same body, so a caller cannot tell the cases apart.
+3. The cache holds at most 5000 entries with least-recently-used removal. An entry lives at most 60 seconds.
+4. A cache entry never outlives `expires_at` of its link.
+5. The route queues a click event for each 302 (see the click event step).
+6. `redirect.test.ts` covers a hit, a miss, an expired entry, and the 60 second limit with a fake clock.
+
+### Create rate limit (step 7)
+
+Limit how fast one token can make links.
+
+Touches:
+- `svc/src/logic/ratelimit.ts` (new)
+- `svc/src/routes/links.ts` (limit call only)
+- `svc/test/ratelimit.test.ts` (new)
+
+Contract:
+1. Each token can make 60 links in a 60 second window. The 61st call returns 429 with a `Retry-After` header.
+2. The window slides. It does not reset on the minute.
+3. The counter is per token, not per IP address.
+4. The limit values come from the config file. The test overrides them.
+5. `ratelimit.test.ts` covers the limit, the slide, and two tokens that do not share a counter.
+
+### Abuse guards (step 8)
+
+Refuse targets that point back to the service or to a private network.
+
+Touches:
+- `svc/src/logic/guards.ts` (new)
+- `svc/src/routes/links.ts` (guard call only)
+- `svc/test/guards.test.ts` (new)
+
+Contract:
+1. A target whose host is the service host returns 400 with the code `self_target`.
+2. A target whose host is `localhost`, a loopback address, a link-local address, or a private range returns 400 with the code `private_target`.
+3. The guard checks the host name as text. It does not resolve DNS in this step.
+4. A deny list from the config file blocks listed hosts and their sub-domains.
+5. Each refusal writes one audit row with the code and the token id.
+6. `guards.test.ts` covers each code, a sub-domain on the deny list, and an allowed host.
+
+### Expiry sweeper (step 9)
+
+Remove expired links on a timer.
+
+Touches:
+- `svc/src/jobs/sweep.ts` (new)
+- `svc/src/index.ts` (timer start only)
+- `svc/test/sweep.test.ts` (new)
+
+Contract:
+1. The job runs every 10 minutes and finds links with `expires_at < now`.
+2. It sets `state = 'expired'` and removes the alias from the cache. It does not delete the row.
+3. It handles at most 1000 links per run. A later run takes the rest.
+4. Two jobs that run at the same time do not process the same link twice.
+5. `sweep.test.ts` covers an empty run, a normal run, the 1000 link limit, and two overlapping runs.
+
+### Stats aggregation (step 10)
+
+Add the `GET /v1/links/:id/stats` route with daily click counts.
+
+Touches:
+- `svc/migrations/0004_daily_stats.sql` (new)
+- `svc/src/logic/stats.ts` (new)
+- `svc/src/routes/stats.ts` (new)
+- `svc/test/stats.test.ts` (new)
+
+Contract:
+1. The migration adds the `daily_stats` table with the key `(link_id, day)`. Additive only.
+2. A nightly job adds the clicks of one day to `daily_stats` and then deletes the raw rows older than 30 days.
+3. The route returns the last 30 days as `[{ day, clicks }]`. Days with no clicks show 0.
+4. Only the owner token or an `admin` token can read the stats. Other tokens get 403.
+5. The response never contains an IP hash or a user agent.
+6. `stats.test.ts` covers the fill of empty days, the 30 day limit, and the access rule.
+
+### Client sync and API wrapper (step 11)
+
+Give the web client a small typed wrapper for the link routes.
+
+Touches:
+- `web/src/api/links.ts` (new)
+- `web/src/api/types.ts`
+- `web/test/links-api.test.ts` (new)
+
+Contract:
+1. The wrapper exposes `createLink`, `disableLink`, and `getStats`. Each returns a typed result or a typed error.
+2. Error codes from the service map to one `LinkError` union. Unknown codes map to `unknown`.
+3. The wrapper retries a network failure once. It never retries a 4xx answer.
+4. The token comes from the session store. The wrapper never logs it.
+5. `links-api.test.ts` runs against a fake server and covers each call and each error code.
+
+### Link manager screen (step 12)
+
+Add a screen where the user makes, disables, and reviews links.
+
+Touches:
+- `web/src/screens/LinkManager.tsx` (new)
+- `web/src/components/LinkRow.tsx` (new)
+- `web/test/link-manager.test.tsx` (new)
+
+Contract:
+1. The screen lists links with alias, target, expiry, and click total.
+2. A form makes a link. It shows the field errors from the wrapper next to the field.
+3. A disable button asks for a confirm step and then calls `disableLink`.
+4. A row opens a 30 day chart from `getStats`.
+5. The screen shows an empty state, a loading state, and an error state.
+6. `link-manager.test.tsx` covers each state and the confirm step.
+
+## Failure modes and trust
+
+1. A flood of create calls from one token. The create rate limit returns 429 (REQ-URL-010).
+2. A target that points to the service or to a private host. The abuse guards refuse it (REQ-URL-011, REQ-URL-012).
+3. A burst of clicks that fills the event queue. The queue drops the oldest event and counts the drop (REQ-URL-004).
+4. A disabled link that stays in the cache. The disable route removes the cache entry before it returns (REQ-URL-008).
+5. A token that reads the stats of another token. The stats route returns 403 (REQ-URL-015).
+6. The database is slow. The redirect route serves from the cache and does not wait for the click write (REQ-URL-004, REQ-URL-009).
+
+## Rollout and rollback
+
+1. Apply migrations `0003` and `0004`. Both are additive. A rollback leaves the tables in place and unused.
+2. Deploy the service with the routes behind the config flag `links_enabled = false`.
+3. Turn the flag on for one test token. Make a link, open it, disable it, and read its stats.
+4. Turn the flag on for all tokens. To roll back, turn the flag off. The redirect route then returns 404 for every alias.
+5. Deploy the CLI and the web client after the service is on.
+
+## User Stories
+
+1. As a user, I make a short link from the command line so that I can paste it in chat.
+2. As a user, I choose my own alias so that people can read and remember it.
+3. As a user, I set an expiry so that a link stops by itself.
+4. As an owner, I disable a link at once so that I can stop a mistake.
+5. As an owner, I read daily click counts so that I know if people open the link.
+6. As an admin, I see and disable any link so that I can stop abuse.
+
+## Implementation Decisions
+
+1. The alias is the key. It is unique in the whole service. The alias rule is one shared module in TypeScript and one in Python, tested with the same vectors.
+2. The redirect uses 302, not 301, so that a disabled link stops working in browsers that cache.
+3. The click queue lives in memory. A restart can lose up to 5 seconds of events. This is acceptable for counts.
+4. The cache lives in memory and is per process. The disable route removes the entry in the same process. A second process uses the 60 second limit.
+5. The stats store only a day and a count. The raw events live 30 days and then go.
+
+## Testing Decisions
+
+1. Each step has its own test file. Tests use a fake clock and a fake server. No test uses the network.
+2. The shared alias vectors live in `schema/vectors/alias.json`. The TypeScript and Python tests read the same file.
+3. Step tests run alone. A full run of `npm test` and `python -m pytest cli/tests` runs at the end.
+
+## Out of Scope
+
+- Custom domains for short links.
+- QR code images.
+- A public sign-up page.
+- Resolving DNS to find private hosts (REQ-URL-012 checks the host name only).
+
+## Further Notes
+
+`docs/SPEC.md` updates when this ships:
+- Routes: `POST /v1/links`, `POST /v1/links/:id/disable`, `GET /v1/links/:id/stats`, `GET /:alias`.
+- Schema: the `links` and `daily_stats` tables and the `alias` rule.
+- Jobs: the expiry sweeper and the nightly stats job.
+
+ASSUMPTION list:
+1. One service process handles the first load, so an in-memory cache and queue are enough.
+2. A 7-character random alias has enough room for the first year of links.
+3. The web client keeps the token in the session store and never in local storage.
+

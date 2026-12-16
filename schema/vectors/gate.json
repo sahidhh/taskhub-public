@@ -1,0 +1,29 @@
+{
+  "_note": "Real StepMode._gate ask strings. Worker test asserts the worker posts each text; hub test asserts gateApprovals recognizes it.",
+  "rows": [
+    {
+      "step": 2,
+      "gate": "G4",
+      "title": "ok two",
+      "text": "Gate G4 before S2: ok two. Answer \"approve S2\" to run it, or anything else to stop."
+    },
+    {
+      "step": 3,
+      "gate": "G3",
+      "title": "Add the db",
+      "text": "Gate G3 before S3: Add the db. Answer \"approve S3\" to run it, or anything else to stop."
+    },
+    {
+      "step": 10,
+      "gate": "G4",
+      "title": "spaced   out\ttitle",
+      "text": "Gate G4 before S10: spaced out title. Answer \"approve S10\" to run it, or anything else to stop."
+    },
+    {
+      "step": 7,
+      "gate": "G3",
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "text": "Gate G3 before S7: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. Answer \"approve S7\" to run it, or anything else to stop."
+    }
+  ]
+}

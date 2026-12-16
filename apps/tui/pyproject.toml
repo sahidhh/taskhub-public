@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ntkanban"
+version = "0.1.0"
+description = "Terminal kanban client for a self-hosted task hub (Windows only)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+qr = ["segno>=1.6"]
+tls = ["certifi>=2024.7.4"]
+
+[project.scripts]
+ntkanban = "ntkanban:main"
+
+[tool.setuptools]
+py-modules = ["ntkanban", "admin_ui", "detail_ui", "devices_ui", "runs_ui", "tui"]

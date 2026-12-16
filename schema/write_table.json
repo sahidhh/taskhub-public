@@ -1,0 +1,62 @@
+{
+  "$comment": "Spec 3.1b. path: set = a set op through POST /ops; endpoint = only the named endpoint; hub = only the hub; create = the create op only. scopes: who may write. offline: may sit in the outbox. freeze: the freeze scope may write this set field (rule: all set fields except private=false and model). value_scopes: extra limit per value.",
+  "version": 1,
+  "scopes": ["owner", "device", "web", "worker", "run", "service", "freeze", "hub"],
+  "fields": [
+    { "field": "section", "path": "set", "scopes": ["owner", "device", "web"], "offline": true, "freeze": true },
+    { "field": "priority", "path": "set", "scopes": ["owner", "device", "web"], "offline": true, "freeze": true },
+    { "field": "due", "path": "set", "scopes": ["owner", "device", "web"], "offline": true, "freeze": true },
+
+    { "field": "name", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "status", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "size", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "profile", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "remind", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "on_deck", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "done_when", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "next_action", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "last_worked", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "project", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+
+    {
+      "field": "private",
+      "path": "set",
+      "scopes": ["owner", "device", "web"],
+      "value_scopes": { "false": ["owner"] },
+      "offline": false,
+      "freeze": true,
+      "freeze_denied_values": [false],
+      "notes": "true: owner, device, web. false: owner only. Freeze may set true, never false. Set true on a delegated task is rejected:delegated."
+    },
+
+    { "field": "delegate", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "runner", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "agent", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "checks", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "run_at", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "blocked_by", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+
+    { "field": "spec_branch", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "spec_path", "path": "set", "scopes": ["owner", "device", "web"], "offline": false, "freeze": true },
+    { "field": "model", "path": "set", "scopes": ["owner"], "offline": false, "freeze": false, "notes": "Owner only (cost lever). Freeze may not write it." },
+
+    { "field": "body", "path": "endpoint", "endpoint": "PUT /tasks/:id/body", "scopes": ["owner", "device", "web"], "offline": false, "freeze": false, "notes": "CAS on base_rev." },
+    { "field": "notes", "path": "endpoint", "endpoint": "POST /tasks/:id/notes", "scopes": ["owner", "device", "web", "worker"], "offline": false, "freeze": false, "notes": "worker: own run only. Max 8 KB per note." },
+    { "field": "docs", "path": "endpoint", "endpoint": "PUT /tasks/:id/docs/:kind", "scopes": ["owner", "device", "web"], "offline": false, "freeze": false, "notes": "spec, plan, attach:*. CAS on rev. Max 64 KB each." },
+    { "field": "column", "path": "endpoint", "endpoint": "POST /tasks/:id/column", "scopes": ["owner", "device", "web"], "offline": false, "freeze": false, "notes": "Manual moves among Idea, Spec, Plan, Ready. The hub moves it into Run, Review, Done and back to Plan." },
+
+    { "field": "inbox", "path": "hub", "scopes": ["hub"], "offline": false, "freeze": false, "notes": "Set true by create, cleared by suggestion accept or reject." },
+
+    { "field": "id", "path": "create", "scopes": ["owner", "device", "web"], "offline": true, "freeze": false, "notes": "create op only. Immutable after." },
+    { "field": "created", "path": "create", "scopes": ["owner", "device", "web"], "offline": true, "freeze": false, "notes": "create op only. Immutable after." },
+
+    { "field": "code", "path": "hub", "scopes": ["hub"], "offline": false, "freeze": false },
+    { "field": "rev", "path": "hub", "scopes": ["hub"], "offline": false, "freeze": false },
+    { "field": "updated", "path": "hub", "scopes": ["hub"], "offline": false, "freeze": false },
+    { "field": "body_rev", "path": "hub", "scopes": ["hub"], "offline": false, "freeze": false },
+    { "field": "notion_id", "path": "hub", "scopes": ["hub"], "offline": false, "freeze": false, "notes": "Only by /import." },
+    { "field": "completed_on", "path": "hub", "scopes": ["hub"], "offline": false, "freeze": false, "notes": "Set when status becomes done, as the legacy file store does." },
+
+    { "field": "deleted_at", "path": "endpoint", "endpoint": "DELETE /tasks/:id", "scopes": ["owner"], "offline": false, "freeze": false, "notes": "Owner deletes. Restore: POST /tasks/:id/restore, scopes owner, device, web." }
+  ]
+}

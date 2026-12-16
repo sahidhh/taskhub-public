@@ -1,0 +1,5 @@
+# Copy to .dev.vars (gitignored) for local runs. Never commit real values.
+# In a deployed Worker these are secrets: wrangler secret put NTFY_URL (and the two tokens).
+NTFY_URL=https://ntfy.example.invalid
+NTFY_TOKEN_TASKS=replace-me
+NTFY_TOKEN_OPS=replace-me

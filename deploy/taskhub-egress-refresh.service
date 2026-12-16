@@ -1,0 +1,14 @@
+# edit paths and user for your host
+[Unit]
+Description=taskhub nftables egress IP refresh (@anthropic_v4, @google_v4)
+After=network-online.target nftables.service
+Wants=network-online.target
+Before=taskworker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/taskhub/deploy/taskhub-egress-refresh.sh
+TimeoutStartSec=1min
+
+[Install]
+WantedBy=multi-user.target

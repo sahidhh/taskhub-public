@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "labels": {
+    "status": [
+      "active",
+      "done",
+      "closed",
+      "dropped"
+    ],
+    "section": [
+      "working",
+      "pending",
+      "todo",
+      "idea",
+      "enhancement",
+      "backlog",
+      "to-learn"
+    ],
+    "priority": [
+      "high",
+      "med",
+      "low"
+    ],
+    "size": [
+      "15min",
+      "1hr",
+      "halfday"
+    ],
+    "profile": [
+      "work",
+      "personal"
+    ]
+  },
+  "fields": [
+    "id",
+    "code",
+    "name",
+    "status",
+    "section",
+    "priority",
+    "size",
+    "profile",
+    "due",
+    "remind",
+    "on_deck",
+    "done_when",
+    "next_action",
+    "last_worked",
+    "completed_on",
+    "created",
+    "updated",
+    "at",
+    "notion_id"
+  ]
+}

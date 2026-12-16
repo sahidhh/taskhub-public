@@ -1,0 +1,11 @@
+[Unit]
+Description=taskhub monthly restore drill (timer)
+
+[Timer]
+# Times are UTC. Edit the zone for your host.
+OnCalendar=*-*-01 04:00:00 UTC
+Persistent=true
+Unit=taskhub-drill.service
+
+[Install]
+WantedBy=timers.target

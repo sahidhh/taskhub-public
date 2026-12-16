@@ -1,0 +1,2515 @@
+{
+  "version": 1,
+  "reasons": [
+    "deleted",
+    "parent_failed",
+    "invalid",
+    "invalid_field",
+    "forbidden",
+    "too_large",
+    "delegated"
+  ],
+  "scopes": [
+    "owner",
+    "device",
+    "web",
+    "worker",
+    "freeze"
+  ],
+  "cases": [
+    {
+      "name": "set ok: section",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": "working",
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "working",
+          "new": "pending",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": "pending",
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "set ok: old null",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": null,
+          "new": "idea",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": "idea",
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "set ok: canonical list as old and new",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [
+              "lint"
+            ],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "owner",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "checks",
+          "old": "[\"lint\"]",
+          "new": "[\"lint\",\"unit\"]",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": "[\"lint\",\"unit\"]",
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "set ok: owner may set model",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "owner",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "model",
+          "old": null,
+          "new": "sonnet",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": "sonnet",
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "set ok: freeze scope sets private true",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "freeze",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "private",
+          "old": false,
+          "new": true,
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": true,
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "worked example 4.5: priority ok, section conflict",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": "todo",
+            "priority": "high",
+            "due": "2026-11-14",
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 3
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "priority",
+          "old": "high",
+          "new": "med",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C2",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "working",
+          "new": "pending",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": "med",
+            "rev": 4
+          }
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C2",
+          "status": "conflict",
+          "result": {
+            "current": "todo",
+            "rev": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "set conflict: current differs from old",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": "todo",
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "working",
+          "new": "pending",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "conflict",
+          "result": {
+            "current": "todo",
+            "rev": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "set conflict: old null but value set",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": "low",
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "priority",
+          "old": null,
+          "new": "high",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "conflict",
+          "result": {
+            "current": "low",
+            "rev": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "set conflict: non-canonical list text does not match",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [
+              "lint",
+              "unit"
+            ],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "owner",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "checks",
+          "old": "[\"unit\",\"lint\"]",
+          "new": "[\"lint\"]",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "conflict",
+          "result": {
+            "current": "[\"lint\",\"unit\"]",
+            "rev": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "replay: same op_id returns the first answer, not the current value",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": "done-elsewhere",
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 5
+          }
+        ],
+        "receipts": {
+          "01M7ZQX3B5M8T0Q7K2M9A1B2C1": {
+            "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+            "status": "ok",
+            "result": {
+              "current": "pending",
+              "rev": 2
+            }
+          }
+        },
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "working",
+          "new": "pending",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": "pending",
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "replay: same op_id twice in one request changes once",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": "working",
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "working",
+          "new": "pending",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "working",
+          "new": "pending",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": "pending",
+            "rev": 2
+          }
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": "pending",
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "replay: a stored conflict stays a conflict",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": "working",
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {
+          "01M7ZQX3B5M8T0Q7K2M9A1B2C1": {
+            "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+            "status": "conflict",
+            "result": {
+              "current": "todo",
+              "rev": 1
+            }
+          }
+        },
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "working",
+          "new": "pending",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "conflict",
+          "result": {
+            "current": "todo",
+            "rev": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "rejected:deleted: set on a soft-deleted task",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": "todo",
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": "2026-11-10T00:00:00.000Z",
+            "rev": 4
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "todo",
+          "new": "pending",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:deleted",
+          "result": {
+            "current": "todo",
+            "rev": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "create ok: new id gets the next code",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "create",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "fields": {
+            "name": "look into cheaper VPS"
+          },
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+            "code": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "create ok: two creates get two codes",
+      "start_state": {
+        "tasks": [],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 7
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "create",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "fields": {
+            "name": "first"
+          },
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C2",
+          "kind": "create",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C3",
+          "fields": {
+            "name": "second"
+          },
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+            "code": 7
+          }
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C2",
+          "status": "ok",
+          "result": {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C3",
+            "code": 8
+          }
+        }
+      ]
+    },
+    {
+      "name": "create ok: existing task id answers ok with the current task",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "create",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "fields": {
+            "name": "a resend after the receipt was purged"
+          },
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101
+          }
+        }
+      ]
+    },
+    {
+      "name": "create ok: set follows the create in the same request",
+      "start_state": {
+        "tasks": [],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 50
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "create",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "fields": {
+            "name": "new task"
+          },
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C2",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "field": "priority",
+          "old": null,
+          "new": "high",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+            "code": 50
+          }
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C2",
+          "status": "ok",
+          "result": {
+            "current": "high",
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "rejected:invalid on create: bad enum",
+      "start_state": {
+        "tasks": [],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 50
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "create",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "fields": {
+            "name": "bad",
+            "priority": "urgent"
+          },
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:invalid",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:invalid on set: unknown section id",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": "todo",
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": "todo",
+          "new": "no-such-section",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:invalid",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:invalid on set: non-canonical list",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [
+              "lint"
+            ],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "owner",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "checks",
+          "old": "[\"lint\"]",
+          "new": "[\"lint\", \"unit\"]",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:invalid",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:invalid on set: unknown project id",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "project",
+          "old": null,
+          "new": "no-such-project",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:invalid",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:parent_failed: set on a task whose create was rejected",
+      "start_state": {
+        "tasks": [],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 50
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "create",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "fields": {
+            "name": "bad",
+            "priority": "urgent"
+          },
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C2",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "field": "section",
+          "old": null,
+          "new": "idea",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C3",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "field": "due",
+          "old": null,
+          "new": "2026-12-01",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:invalid",
+          "result": null
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C2",
+          "status": "rejected:parent_failed",
+          "result": null
+        },
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C3",
+          "status": "rejected:parent_failed",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:invalid_field: body is not a set field",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "body",
+          "old": "",
+          "new": "text",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:invalid_field",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:invalid_field: code is hub only",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "owner",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "code",
+          "old": 101,
+          "new": 5,
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:invalid_field",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:invalid_field: column has its own endpoint",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "owner",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "column",
+          "old": null,
+          "new": "ready",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:invalid_field",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:forbidden: device may not set model",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "model",
+          "old": null,
+          "new": "opus",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:forbidden",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:forbidden: web may not set private false",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": true,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "web",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "private",
+          "old": true,
+          "new": false,
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:forbidden",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:forbidden: freeze may not set private false",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": true,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "freeze",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "private",
+          "old": true,
+          "new": false,
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:forbidden",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:forbidden: freeze may not set model",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "freeze",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "model",
+          "old": null,
+          "new": "sonnet",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:forbidden",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:forbidden: worker scope may not set fields",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "worker",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "section",
+          "old": null,
+          "new": "idea",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:forbidden",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "owner may set private false",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": true,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "owner",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "private",
+          "old": true,
+          "new": false,
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": false,
+            "rev": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "rejected:too_large: text over 2 KB",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "done_when",
+          "old": null,
+          "new": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:too_large",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:too_large: name over 256 chars",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "name",
+          "old": "Task 1",
+          "new": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:too_large",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:too_large on create: name over 256 chars",
+      "start_state": {
+        "tasks": [],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 50
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "create",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C2",
+          "fields": {
+            "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+          },
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:too_large",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "rejected:delegated: private true on a delegated task",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": true,
+            "runner": "runner-a",
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "owner",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "private",
+          "old": false,
+          "new": true,
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "rejected:delegated",
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "private true on a plain task is ok",
+      "start_state": {
+        "tasks": [
+          {
+            "id": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+            "code": 101,
+            "name": "Task 1",
+            "section": null,
+            "priority": null,
+            "due": null,
+            "status": "active",
+            "size": null,
+            "profile": null,
+            "remind": null,
+            "on_deck": false,
+            "done_when": null,
+            "next_action": null,
+            "last_worked": null,
+            "project": null,
+            "private": false,
+            "delegate": null,
+            "runner": null,
+            "agent": null,
+            "model": null,
+            "run_at": null,
+            "checks": [],
+            "blocked_by": [],
+            "deleted_at": null,
+            "rev": 1
+          }
+        ],
+        "receipts": {},
+        "sections": [
+          "working",
+          "pending",
+          "todo",
+          "idea",
+          "enhancement",
+          "backlog",
+          "to-learn"
+        ],
+        "projects": [
+          "demo"
+        ],
+        "next_code": 200
+      },
+      "scope": "device",
+      "ops": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "kind": "set",
+          "task": "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "field": "private",
+          "old": false,
+          "new": true,
+          "client_at": "2026-11-11T09:02:11.120Z",
+          "schema": 1
+        }
+      ],
+      "expected_answers": [
+        {
+          "op_id": "01M7ZQX3B5M8T0Q7K2M9A1B2C1",
+          "status": "ok",
+          "result": {
+            "current": true,
+            "rev": 2
+          }
+        }
+      ]
+    }
+  ]
+}

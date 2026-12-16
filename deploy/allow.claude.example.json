@@ -1,0 +1,55 @@
+{
+  "worker": "worker-host",
+  "runners": {
+    "claude-step": {
+      "mode": "step",
+      "auth": "oauth-env",
+      "timeout_min": 180,
+      "argv": [
+        "claude",
+        "-p",
+        "Read {prompt_file} and follow it exactly.",
+        "--allowedTools",
+        "Bash,Edit,Read,Write,Glob,Grep",
+        "--disallowedTools",
+        "Read(//proc/**)",
+        "Read(//etc/taskworker/**)",
+        "--model",
+        "{model}"
+      ]
+    }
+  },
+  "projects": {
+    "taskhub": {
+      "repo": "git@github.com:OWNER/REPO.git",
+      "path": "/srv/taskhub/taskhub.git",
+      "ci_checked": "2026-01-01",
+      "base_branch": "main",
+      "protected_paths": [
+        ".github/",
+        ".gitlab-ci.yml",
+        ".claude/",
+        "deploy/"
+      ],
+      "max_bundle_mb": 20,
+      "checks": {
+        "unit": "pytest -q"
+      },
+      "egress_extra": []
+    }
+  },
+  "models": {
+    "claude-step": [
+      "sonnet",
+      "opus"
+    ]
+  },
+  "ceiling": {
+    "timeout_min": 180,
+    "runs_per_day": 6,
+    "max_diff_lines": 800,
+    "max_fix_rounds": 2,
+    "max_attempts": 3,
+    "plan_repair_turns": 1
+  }
+}

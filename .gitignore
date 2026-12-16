@@ -1,0 +1,26 @@
+node_modules/
+.wrangler/
+__pycache__/
+.dev.vars
+artifacts/
+.env
+*.log
+*.db
+*.sqlite
+*.bundle
+*.pem
+*.key
+*.token
+.pytest_cache/
+*.tgz
+hub/wrangler.toml
+HANDOFF.md
+*.jks
+*.keystore
+keystore.properties
+local.properties
+
+# agent worktrees
+.claude/
+.agent/
+.scratch/

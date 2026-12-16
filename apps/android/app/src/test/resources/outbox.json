@@ -1,0 +1,1492 @@
+{
+  "version": 1,
+  "max_default": 40,
+  "cases": [
+    {
+      "name": "all ok",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op3",
+          "kind": "set",
+          "task": "T3",
+          "field": "priority",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "ok",
+          "result": null
+        },
+        "op2": {
+          "op_id": "op2",
+          "status": "ok",
+          "result": null
+        },
+        "op3": {
+          "op_id": "op3",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op1",
+          "op2",
+          "op3"
+        ],
+        "queue_after": [],
+        "parked": [],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "batch limit 40: the last two stay queued",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op3",
+          "kind": "set",
+          "task": "T3",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op4",
+          "kind": "set",
+          "task": "T4",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op5",
+          "kind": "set",
+          "task": "T5",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op6",
+          "kind": "set",
+          "task": "T6",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op7",
+          "kind": "set",
+          "task": "T7",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op8",
+          "kind": "set",
+          "task": "T8",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op9",
+          "kind": "set",
+          "task": "T9",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op10",
+          "kind": "set",
+          "task": "T10",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op11",
+          "kind": "set",
+          "task": "T11",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op12",
+          "kind": "set",
+          "task": "T12",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op13",
+          "kind": "set",
+          "task": "T13",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op14",
+          "kind": "set",
+          "task": "T14",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op15",
+          "kind": "set",
+          "task": "T15",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op16",
+          "kind": "set",
+          "task": "T16",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op17",
+          "kind": "set",
+          "task": "T17",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op18",
+          "kind": "set",
+          "task": "T18",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op19",
+          "kind": "set",
+          "task": "T19",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op20",
+          "kind": "set",
+          "task": "T20",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op21",
+          "kind": "set",
+          "task": "T21",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op22",
+          "kind": "set",
+          "task": "T22",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op23",
+          "kind": "set",
+          "task": "T23",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op24",
+          "kind": "set",
+          "task": "T24",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op25",
+          "kind": "set",
+          "task": "T25",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op26",
+          "kind": "set",
+          "task": "T26",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op27",
+          "kind": "set",
+          "task": "T27",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op28",
+          "kind": "set",
+          "task": "T28",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op29",
+          "kind": "set",
+          "task": "T29",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op30",
+          "kind": "set",
+          "task": "T30",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op31",
+          "kind": "set",
+          "task": "T31",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op32",
+          "kind": "set",
+          "task": "T32",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op33",
+          "kind": "set",
+          "task": "T33",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op34",
+          "kind": "set",
+          "task": "T34",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op35",
+          "kind": "set",
+          "task": "T35",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op36",
+          "kind": "set",
+          "task": "T36",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op37",
+          "kind": "set",
+          "task": "T37",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op38",
+          "kind": "set",
+          "task": "T38",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op39",
+          "kind": "set",
+          "task": "T39",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op40",
+          "kind": "set",
+          "task": "T40",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op41",
+          "kind": "set",
+          "task": "T41",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op42",
+          "kind": "set",
+          "task": "T42",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "ok",
+          "result": null
+        },
+        "op2": {
+          "op_id": "op2",
+          "status": "ok",
+          "result": null
+        },
+        "op3": {
+          "op_id": "op3",
+          "status": "ok",
+          "result": null
+        },
+        "op4": {
+          "op_id": "op4",
+          "status": "ok",
+          "result": null
+        },
+        "op5": {
+          "op_id": "op5",
+          "status": "ok",
+          "result": null
+        },
+        "op6": {
+          "op_id": "op6",
+          "status": "ok",
+          "result": null
+        },
+        "op7": {
+          "op_id": "op7",
+          "status": "ok",
+          "result": null
+        },
+        "op8": {
+          "op_id": "op8",
+          "status": "ok",
+          "result": null
+        },
+        "op9": {
+          "op_id": "op9",
+          "status": "ok",
+          "result": null
+        },
+        "op10": {
+          "op_id": "op10",
+          "status": "ok",
+          "result": null
+        },
+        "op11": {
+          "op_id": "op11",
+          "status": "ok",
+          "result": null
+        },
+        "op12": {
+          "op_id": "op12",
+          "status": "ok",
+          "result": null
+        },
+        "op13": {
+          "op_id": "op13",
+          "status": "ok",
+          "result": null
+        },
+        "op14": {
+          "op_id": "op14",
+          "status": "ok",
+          "result": null
+        },
+        "op15": {
+          "op_id": "op15",
+          "status": "ok",
+          "result": null
+        },
+        "op16": {
+          "op_id": "op16",
+          "status": "ok",
+          "result": null
+        },
+        "op17": {
+          "op_id": "op17",
+          "status": "ok",
+          "result": null
+        },
+        "op18": {
+          "op_id": "op18",
+          "status": "ok",
+          "result": null
+        },
+        "op19": {
+          "op_id": "op19",
+          "status": "ok",
+          "result": null
+        },
+        "op20": {
+          "op_id": "op20",
+          "status": "ok",
+          "result": null
+        },
+        "op21": {
+          "op_id": "op21",
+          "status": "ok",
+          "result": null
+        },
+        "op22": {
+          "op_id": "op22",
+          "status": "ok",
+          "result": null
+        },
+        "op23": {
+          "op_id": "op23",
+          "status": "ok",
+          "result": null
+        },
+        "op24": {
+          "op_id": "op24",
+          "status": "ok",
+          "result": null
+        },
+        "op25": {
+          "op_id": "op25",
+          "status": "ok",
+          "result": null
+        },
+        "op26": {
+          "op_id": "op26",
+          "status": "ok",
+          "result": null
+        },
+        "op27": {
+          "op_id": "op27",
+          "status": "ok",
+          "result": null
+        },
+        "op28": {
+          "op_id": "op28",
+          "status": "ok",
+          "result": null
+        },
+        "op29": {
+          "op_id": "op29",
+          "status": "ok",
+          "result": null
+        },
+        "op30": {
+          "op_id": "op30",
+          "status": "ok",
+          "result": null
+        },
+        "op31": {
+          "op_id": "op31",
+          "status": "ok",
+          "result": null
+        },
+        "op32": {
+          "op_id": "op32",
+          "status": "ok",
+          "result": null
+        },
+        "op33": {
+          "op_id": "op33",
+          "status": "ok",
+          "result": null
+        },
+        "op34": {
+          "op_id": "op34",
+          "status": "ok",
+          "result": null
+        },
+        "op35": {
+          "op_id": "op35",
+          "status": "ok",
+          "result": null
+        },
+        "op36": {
+          "op_id": "op36",
+          "status": "ok",
+          "result": null
+        },
+        "op37": {
+          "op_id": "op37",
+          "status": "ok",
+          "result": null
+        },
+        "op38": {
+          "op_id": "op38",
+          "status": "ok",
+          "result": null
+        },
+        "op39": {
+          "op_id": "op39",
+          "status": "ok",
+          "result": null
+        },
+        "op40": {
+          "op_id": "op40",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op1",
+          "op2",
+          "op3",
+          "op4",
+          "op5",
+          "op6",
+          "op7",
+          "op8",
+          "op9",
+          "op10",
+          "op11",
+          "op12",
+          "op13",
+          "op14",
+          "op15",
+          "op16",
+          "op17",
+          "op18",
+          "op19",
+          "op20",
+          "op21",
+          "op22",
+          "op23",
+          "op24",
+          "op25",
+          "op26",
+          "op27",
+          "op28",
+          "op29",
+          "op30",
+          "op31",
+          "op32",
+          "op33",
+          "op34",
+          "op35",
+          "op36",
+          "op37",
+          "op38",
+          "op39",
+          "op40"
+        ],
+        "queue_after": [
+          "op41",
+          "op42"
+        ],
+        "parked": [],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "max 2 from the argument",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op3",
+          "kind": "set",
+          "task": "T3",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op4",
+          "kind": "set",
+          "task": "T4",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op5",
+          "kind": "set",
+          "task": "T5",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op6",
+          "kind": "set",
+          "task": "T6",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op7",
+          "kind": "set",
+          "task": "T7",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op8",
+          "kind": "set",
+          "task": "T8",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op9",
+          "kind": "set",
+          "task": "T9",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op10",
+          "kind": "set",
+          "task": "T10",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op11",
+          "kind": "set",
+          "task": "T11",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op12",
+          "kind": "set",
+          "task": "T12",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "ok",
+          "result": null
+        },
+        "op2": {
+          "op_id": "op2",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "max": 2,
+      "expected": {
+        "sent": [
+          "op1",
+          "op2"
+        ],
+        "queue_after": [
+          "op3",
+          "op4",
+          "op5",
+          "op6",
+          "op7",
+          "op8",
+          "op9",
+          "op10",
+          "op11",
+          "op12"
+        ],
+        "parked": [],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "conflict parks only that op",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T1",
+          "field": "priority",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op3",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "conflict",
+          "result": {
+            "current": "todo",
+            "rev": 3
+          }
+        },
+        "op2": {
+          "op_id": "op2",
+          "status": "ok",
+          "result": null
+        },
+        "op3": {
+          "op_id": "op3",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op1",
+          "op2",
+          "op3"
+        ],
+        "queue_after": [],
+        "parked": [
+          {
+            "op_id": "op1",
+            "status": "conflict"
+          }
+        ],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "a parked conflict blocks the same task and field only",
+      "queue": [
+        {
+          "op_id": "op4",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op5",
+          "kind": "set",
+          "task": "T1",
+          "field": "priority",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op6",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [
+        {
+          "op": {
+            "op_id": "op1",
+            "kind": "set",
+            "task": "T1",
+            "field": "section",
+            "old": "a",
+            "new": "b"
+          },
+          "status": "conflict",
+          "answer": {
+            "op_id": "op1",
+            "status": "conflict",
+            "result": null
+          }
+        }
+      ],
+      "answers": {
+        "op5": {
+          "op_id": "op5",
+          "status": "ok",
+          "result": null
+        },
+        "op6": {
+          "op_id": "op6",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op5",
+          "op6"
+        ],
+        "queue_after": [
+          "op4"
+        ],
+        "parked": [
+          {
+            "op_id": "op1",
+            "status": "conflict"
+          }
+        ],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "blocked op in the middle keeps order, max respected",
+      "queue": [
+        {
+          "op_id": "op4",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op5",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op6",
+          "kind": "set",
+          "task": "T3",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [
+        {
+          "op": {
+            "op_id": "op1",
+            "kind": "set",
+            "task": "T1",
+            "field": "section",
+            "old": "a",
+            "new": "b"
+          },
+          "status": "conflict",
+          "answer": {
+            "op_id": "op1",
+            "status": "conflict",
+            "result": null
+          }
+        }
+      ],
+      "answers": {
+        "op5": {
+          "op_id": "op5",
+          "status": "ok",
+          "result": null
+        },
+        "op6": {
+          "op_id": "op6",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "max": 2,
+      "expected": {
+        "sent": [
+          "op5",
+          "op6"
+        ],
+        "queue_after": [
+          "op4"
+        ],
+        "parked": [
+          {
+            "op_id": "op1",
+            "status": "conflict"
+          }
+        ],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "rejected create in this batch: the hub answers parent_failed, the outbox drops them",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "create",
+          "task": "T1",
+          "fields": {
+            "name": "x"
+          }
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op3",
+          "kind": "set",
+          "task": "T1",
+          "field": "priority",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op4",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "rejected:invalid",
+          "result": null
+        },
+        "op2": {
+          "op_id": "op2",
+          "status": "rejected:parent_failed",
+          "result": null
+        },
+        "op3": {
+          "op_id": "op3",
+          "status": "rejected:parent_failed",
+          "result": null
+        },
+        "op4": {
+          "op_id": "op4",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op1",
+          "op2",
+          "op3",
+          "op4"
+        ],
+        "queue_after": [],
+        "parked": [
+          {
+            "op_id": "op1",
+            "status": "rejected:invalid"
+          }
+        ],
+        "dropped_dependents": [
+          "op2",
+          "op3"
+        ]
+      }
+    },
+    {
+      "name": "rejected create parked earlier: its dependents are never sent",
+      "queue": [
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op3",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op4",
+          "kind": "set",
+          "task": "T1",
+          "field": "priority",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [
+        {
+          "op": {
+            "op_id": "op1",
+            "kind": "create",
+            "task": "T1",
+            "fields": {
+              "name": "x"
+            }
+          },
+          "status": "rejected:invalid",
+          "answer": {
+            "op_id": "op1",
+            "status": "rejected:invalid",
+            "result": null
+          }
+        }
+      ],
+      "answers": {
+        "op3": {
+          "op_id": "op3",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op3"
+        ],
+        "queue_after": [],
+        "parked": [
+          {
+            "op_id": "op1",
+            "status": "rejected:invalid"
+          }
+        ],
+        "dropped_dependents": [
+          "op2",
+          "op4"
+        ]
+      }
+    },
+    {
+      "name": "rejected create, no answer yet for the dependent: dropped anyway",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "create",
+          "task": "T1",
+          "fields": {
+            "name": "x"
+          }
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "rejected:too_large",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op1",
+          "op2"
+        ],
+        "queue_after": [],
+        "parked": [
+          {
+            "op_id": "op1",
+            "status": "rejected:too_large"
+          }
+        ],
+        "dropped_dependents": [
+          "op2"
+        ]
+      }
+    },
+    {
+      "name": "other rejections park but block nothing",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T1",
+          "field": "priority",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "rejected:invalid",
+          "result": null
+        },
+        "op2": {
+          "op_id": "op2",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op1",
+          "op2"
+        ],
+        "queue_after": [],
+        "parked": [
+          {
+            "op_id": "op1",
+            "status": "rejected:invalid"
+          }
+        ],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "rejected:deleted parks, same task still sent",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T1",
+          "field": "priority",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "rejected:deleted",
+          "result": null
+        },
+        "op2": {
+          "op_id": "op2",
+          "status": "rejected:deleted",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op1",
+          "op2"
+        ],
+        "queue_after": [],
+        "parked": [
+          {
+            "op_id": "op1",
+            "status": "rejected:deleted"
+          },
+          {
+            "op_id": "op2",
+            "status": "rejected:deleted"
+          }
+        ],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "network error: no answers, everything stays queued in order",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {},
+      "expected": {
+        "sent": [
+          "op1",
+          "op2"
+        ],
+        "queue_after": [
+          "op1",
+          "op2"
+        ],
+        "parked": [],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "partial answers: unanswered ops stay queued",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        },
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T2",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [],
+      "answers": {
+        "op1": {
+          "op_id": "op1",
+          "status": "ok",
+          "result": null
+        }
+      },
+      "expected": {
+        "sent": [
+          "op1",
+          "op2"
+        ],
+        "queue_after": [
+          "op2"
+        ],
+        "parked": [],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "empty queue",
+      "queue": [],
+      "parked_before": [],
+      "answers": {},
+      "expected": {
+        "sent": [],
+        "queue_after": [],
+        "parked": [],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "everything blocked: nothing to send",
+      "queue": [
+        {
+          "op_id": "op1",
+          "kind": "set",
+          "task": "T1",
+          "field": "section",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [
+        {
+          "op": {
+            "op_id": "op0",
+            "kind": "set",
+            "task": "T1",
+            "field": "section",
+            "old": "a",
+            "new": "b"
+          },
+          "status": "conflict",
+          "answer": {
+            "op_id": "op0",
+            "status": "conflict",
+            "result": null
+          }
+        }
+      ],
+      "answers": {},
+      "expected": {
+        "sent": [],
+        "queue_after": [
+          "op1"
+        ],
+        "parked": [
+          {
+            "op_id": "op0",
+            "status": "conflict"
+          }
+        ],
+        "dropped_dependents": []
+      }
+    },
+    {
+      "name": "earlier parked entries stay parked and new ones are added",
+      "queue": [
+        {
+          "op_id": "op2",
+          "kind": "set",
+          "task": "T2",
+          "field": "priority",
+          "old": "a",
+          "new": "b"
+        }
+      ],
+      "parked_before": [
+        {
+          "op": {
+            "op_id": "op0",
+            "kind": "set",
+            "task": "T1",
+            "field": "model",
+            "old": "a",
+            "new": "b"
+          },
+          "status": "rejected:forbidden",
+          "answer": {
+            "op_id": "op0",
+            "status": "rejected:forbidden",
+            "result": null
+          }
+        }
+      ],
+      "answers": {
+        "op2": {
+          "op_id": "op2",
+          "status": "conflict",
+          "result": {
+            "current": "low",
+            "rev": 2
+          }
+        }
+      },
+      "expected": {
+        "sent": [
+          "op2"
+        ],
+        "queue_after": [],
+        "parked": [
+          {
+            "op_id": "op0",
+            "status": "rejected:forbidden"
+          },
+          {
+            "op_id": "op2",
+            "status": "conflict"
+          }
+        ],
+        "dropped_dependents": []
+      }
+    }
+  ]
+}

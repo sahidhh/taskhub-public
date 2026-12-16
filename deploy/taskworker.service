@@ -1,0 +1,22 @@
+# edit paths and user for your host
+[Unit]
+Description=taskworker: claim and run agent runs from the hub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=taskworker
+Group=taskworker
+# Non-secret settings only: TASKHUB_URL, NTFY_URL, NTFY_TOKEN_FILE (default /etc/taskworker/ops-token).
+# The hub token is /etc/taskworker/token (mode 0600). Never put a token in this file.
+EnvironmentFile=/etc/taskworker/worker.env
+WorkingDirectory=/opt/taskhub/worker
+ExecStart=/usr/bin/python3 /opt/taskhub/worker/taskworker.py
+Restart=always
+RestartSec=10
+PrivateTmp=true
+# No NoNewPrivileges or ProtectHome here: the wrapper (T050/T051) starts the runner as user taskrun.
+
+[Install]
+WantedBy=multi-user.target

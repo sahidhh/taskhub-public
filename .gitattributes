@@ -1,0 +1,11 @@
+* text=auto eol=lf
+hub/src/generated/* text eol=lf
+cli/generated/*.py text eol=lf
+worker/generated/*.py text eol=lf
+schema/out/* text eol=lf
+schema/vectors/*.json text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+gradlew.bat text eol=crlf
+*.png binary
+*.jar binary

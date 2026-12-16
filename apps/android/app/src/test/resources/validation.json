@@ -1,0 +1,4047 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "task valid base",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid all null enums",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": null,
+        "status": null,
+        "section": null,
+        "priority": null,
+        "size": null,
+        "profile": null,
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid due date",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": "2026-12-01",
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid due datetime",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": "2026-12-01T09:00:00Z",
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid remind with ms",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": "2026-11-30T09:00:00.000Z",
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid last_worked date",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": "2026-11-10",
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid last_worked iso",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": "2026-11-10T10:00:00.000Z",
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid delegated",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": "demo",
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": true,
+        "runner": "runner-a",
+        "agent": "crew",
+        "model": "sonnet",
+        "column": "ready",
+        "run_at": "2026-11-20T15:00:00.000Z",
+        "blocked_by": [
+          "01JD7QX3B5M8T0Q7K2M9A1B2C1"
+        ],
+        "checks": [
+          "lint",
+          "unit"
+        ],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid name 256 chars",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid name 256 emoji",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid text exactly 2048 bytes",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid text 1024 two-byte chars",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid private deleted",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": true,
+        "deleted_at": "2026-11-12T00:00:00.000Z",
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task invalid priority",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "urgent",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid status case",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "Active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid size",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "2hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid profile",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "home",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid section pattern",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "has space",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid empty name",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid name number",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": 5,
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid id lowercase",
+      "kind": "task",
+      "input": {
+        "id": "01jd7qx3b5m8t0q7k2m9a1b2c0",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid id with U",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CU",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid code zero",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 0,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid code string",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": "#001",
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid code bool",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": true,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid on_deck string",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": "yes",
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid delegate false",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": false,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid due us format",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": "11/01/2026",
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid due arabic digits",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": "٢٠٢٦-١١-٠١",
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid remind date only",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": "2026-11-01",
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid created no ms",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid run_at date",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": "2026-11-20",
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid blocked_by duplicate",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [
+          "01JD7QX3B5M8T0Q7K2M9A1B2C1",
+          "01JD7QX3B5M8T0Q7K2M9A1B2C1"
+        ],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid blocked_by not ulid",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [
+          "abc"
+        ],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid checks name",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [
+          "bad name"
+        ],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid rev zero",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 0
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid body_rev negative",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": -1,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid runner trailing newline",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": "runner-a\n",
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid body number",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": 5,
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid done_when number",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": 5,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid missing id",
+      "kind": "task",
+      "input": {
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid missing rev",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid not an object",
+      "kind": "task",
+      "input": [
+        1,
+        2
+      ],
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid_field colour",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "colour": "red"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "task invalid_field at map",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "at": {
+          "name": "2026-11-01T08:00:00.000Z"
+        }
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "task invalid_field wrong case",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "Priority": "high"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "task invalid_field constructor",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "constructor": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "task invalid_field toString",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "toString": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "task too_large name 257",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "task too_large name 257 emoji",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "task too_large done_when 2049 bytes",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "task too_large next_action multibyte",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "task too_large notion_id",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "task too_large agent",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "task mixed invalid_field + invalid + too_large",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "urgent",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "colour": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid",
+        "invalid_field",
+        "too_large"
+      ]
+    },
+    {
+      "name": "field valid section \"idea\"",
+      "kind": "field",
+      "input": {
+        "field": "section",
+        "value": "idea"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid section null",
+      "kind": "field",
+      "input": {
+        "field": "section",
+        "value": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid priority \"high\"",
+      "kind": "field",
+      "input": {
+        "field": "priority",
+        "value": "high"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid priority null",
+      "kind": "field",
+      "input": {
+        "field": "priority",
+        "value": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid due \"2026-12-01\"",
+      "kind": "field",
+      "input": {
+        "field": "due",
+        "value": "2026-12-01"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid due null",
+      "kind": "field",
+      "input": {
+        "field": "due",
+        "value": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid name \"x\"",
+      "kind": "field",
+      "input": {
+        "field": "name",
+        "value": "x"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid status \"done\"",
+      "kind": "field",
+      "input": {
+        "field": "status",
+        "value": "done"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid size \"15min\"",
+      "kind": "field",
+      "input": {
+        "field": "size",
+        "value": "15min"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid profile \"work\"",
+      "kind": "field",
+      "input": {
+        "field": "profile",
+        "value": "work"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid remind \"2026-11-30T09:00:00Z\"",
+      "kind": "field",
+      "input": {
+        "field": "remind",
+        "value": "2026-11-30T09:00:00Z"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid on_deck true",
+      "kind": "field",
+      "input": {
+        "field": "on_deck",
+        "value": true
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid on_deck false",
+      "kind": "field",
+      "input": {
+        "field": "on_deck",
+        "value": false
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid done_when null",
+      "kind": "field",
+      "input": {
+        "field": "done_when",
+        "value": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid next_action \"call back\"",
+      "kind": "field",
+      "input": {
+        "field": "next_action",
+        "value": "call back"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid last_worked \"2026-11-10\"",
+      "kind": "field",
+      "input": {
+        "field": "last_worked",
+        "value": "2026-11-10"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid project \"demo\"",
+      "kind": "field",
+      "input": {
+        "field": "project",
+        "value": "demo"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid project null",
+      "kind": "field",
+      "input": {
+        "field": "project",
+        "value": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid private true",
+      "kind": "field",
+      "input": {
+        "field": "private",
+        "value": true
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid private false",
+      "kind": "field",
+      "input": {
+        "field": "private",
+        "value": false
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid delegate true",
+      "kind": "field",
+      "input": {
+        "field": "delegate",
+        "value": true
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid delegate null",
+      "kind": "field",
+      "input": {
+        "field": "delegate",
+        "value": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid runner \"runner-a\"",
+      "kind": "field",
+      "input": {
+        "field": "runner",
+        "value": "runner-a"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid agent \"crew-builder\"",
+      "kind": "field",
+      "input": {
+        "field": "agent",
+        "value": "crew-builder"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid model \"sonnet\"",
+      "kind": "field",
+      "input": {
+        "field": "model",
+        "value": "sonnet"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid run_at \"2026-11-20T15:00:00.000Z\"",
+      "kind": "field",
+      "input": {
+        "field": "run_at",
+        "value": "2026-11-20T15:00:00.000Z"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid checks \"[\\\"lint\\\",\\\"unit\\\"]\"",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": "[\"lint\",\"unit\"]"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid checks \"[]\"",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": "[]"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid blocked_by \"[]\"",
+      "kind": "field",
+      "input": {
+        "field": "blocked_by",
+        "value": "[]"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid blocked_by \"[\\\"01JD7QX3B5M8T0Q7K2M9A1B2C1",
+      "kind": "field",
+      "input": {
+        "field": "blocked_by",
+        "value": "[\"01JD7QX3B5M8T0Q7K2M9A1B2C1\"]"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid name \"ééééééééééééééééééééééééééééé",
+      "kind": "field",
+      "input": {
+        "field": "name",
+        "value": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field invalid priority \"urgent\"",
+      "kind": "field",
+      "input": {
+        "field": "priority",
+        "value": "urgent"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid priority \"High\"",
+      "kind": "field",
+      "input": {
+        "field": "priority",
+        "value": "High"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid section \"bad section\"",
+      "kind": "field",
+      "input": {
+        "field": "section",
+        "value": "bad section"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid section 5",
+      "kind": "field",
+      "input": {
+        "field": "section",
+        "value": 5
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid status \"Active\"",
+      "kind": "field",
+      "input": {
+        "field": "status",
+        "value": "Active"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid size \"2hr\"",
+      "kind": "field",
+      "input": {
+        "field": "size",
+        "value": "2hr"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid profile \"\"",
+      "kind": "field",
+      "input": {
+        "field": "profile",
+        "value": ""
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid name \"\"",
+      "kind": "field",
+      "input": {
+        "field": "name",
+        "value": ""
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid name null",
+      "kind": "field",
+      "input": {
+        "field": "name",
+        "value": null
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid due \"tomorrow\"",
+      "kind": "field",
+      "input": {
+        "field": "due",
+        "value": "tomorrow"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid remind \"2026-11-01\"",
+      "kind": "field",
+      "input": {
+        "field": "remind",
+        "value": "2026-11-01"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid on_deck 1",
+      "kind": "field",
+      "input": {
+        "field": "on_deck",
+        "value": 1
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid on_deck null",
+      "kind": "field",
+      "input": {
+        "field": "on_deck",
+        "value": null
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid private \"true\"",
+      "kind": "field",
+      "input": {
+        "field": "private",
+        "value": "true"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid private null",
+      "kind": "field",
+      "input": {
+        "field": "private",
+        "value": null
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid delegate false",
+      "kind": "field",
+      "input": {
+        "field": "delegate",
+        "value": false
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid delegate \"true\"",
+      "kind": "field",
+      "input": {
+        "field": "delegate",
+        "value": "true"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid run_at \"2026-11-20\"",
+      "kind": "field",
+      "input": {
+        "field": "run_at",
+        "value": "2026-11-20"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid run_at \"2026-11-20T15:00:00Z\"",
+      "kind": "field",
+      "input": {
+        "field": "run_at",
+        "value": "2026-11-20T15:00:00Z"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid project \"a b\"",
+      "kind": "field",
+      "input": {
+        "field": "project",
+        "value": "a b"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid runner \"-x\"",
+      "kind": "field",
+      "input": {
+        "field": "runner",
+        "value": "-x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid checks \"[\\\"unit\\\",\\\"lint\\\"]\"",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": "[\"unit\",\"lint\"]"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid checks \"[\\\"lint\\\", \\\"unit\\\"]\"",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": "[\"lint\", \"unit\"]"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid checks \"[\\\"lint\\\",\\\"lint\\\"]\"",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": "[\"lint\",\"lint\"]"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid checks [\"lint\"]",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": [
+          "lint"
+        ]
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid checks 5",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": 5
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid checks null",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": null
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid checks \"not json\"",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": "not json"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid checks \"{\\\"a\\\":1}\"",
+      "kind": "field",
+      "input": {
+        "field": "checks",
+        "value": "{\"a\":1}"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid blocked_by \"[\\\"not-a-ulid\\\"]\"",
+      "kind": "field",
+      "input": {
+        "field": "blocked_by",
+        "value": "[\"not-a-ulid\"]"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid blocked_by \"[ \\\"01JD7QX3B5M8T0Q7K2M9A1B2C",
+      "kind": "field",
+      "input": {
+        "field": "blocked_by",
+        "value": "[ \"01JD7QX3B5M8T0Q7K2M9A1B2C1\" ]"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid last_worked \"yesterday\"",
+      "kind": "field",
+      "input": {
+        "field": "last_worked",
+        "value": "yesterday"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid_field body",
+      "kind": "field",
+      "input": {
+        "field": "body",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field code",
+      "kind": "field",
+      "input": {
+        "field": "code",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field column",
+      "kind": "field",
+      "input": {
+        "field": "column",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field rev",
+      "kind": "field",
+      "input": {
+        "field": "rev",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field id",
+      "kind": "field",
+      "input": {
+        "field": "id",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field created",
+      "kind": "field",
+      "input": {
+        "field": "created",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field updated",
+      "kind": "field",
+      "input": {
+        "field": "updated",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field completed_on",
+      "kind": "field",
+      "input": {
+        "field": "completed_on",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field inbox",
+      "kind": "field",
+      "input": {
+        "field": "inbox",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field notes",
+      "kind": "field",
+      "input": {
+        "field": "notes",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field docs",
+      "kind": "field",
+      "input": {
+        "field": "docs",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field deleted_at",
+      "kind": "field",
+      "input": {
+        "field": "deleted_at",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field body_rev",
+      "kind": "field",
+      "input": {
+        "field": "body_rev",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field notion_id",
+      "kind": "field",
+      "input": {
+        "field": "notion_id",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field bogus",
+      "kind": "field",
+      "input": {
+        "field": "bogus",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field (empty)",
+      "kind": "field",
+      "input": {
+        "field": "",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field constructor",
+      "kind": "field",
+      "input": {
+        "field": "constructor",
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field invalid_field not a string",
+      "kind": "field",
+      "input": {
+        "field": 5,
+        "value": "x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid_field"
+      ]
+    },
+    {
+      "name": "field too_large name 257",
+      "kind": "field",
+      "input": {
+        "field": "name",
+        "value": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "field too_large name 257 emoji",
+      "kind": "field",
+      "input": {
+        "field": "name",
+        "value": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "field too_large done_when 2049",
+      "kind": "field",
+      "input": {
+        "field": "done_when",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "field too_large next_action multibyte",
+      "kind": "field",
+      "input": {
+        "field": "next_action",
+        "value": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "field too_large agent",
+      "kind": "field",
+      "input": {
+        "field": "agent",
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "valid": false,
+      "errors": [
+        "too_large"
+      ]
+    },
+    {
+      "name": "field valid spec_branch \"feat/spec-x\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "feat/spec-x"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid spec_branch null",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid spec_branch nested",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "feat/a.b-c_d/e"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field invalid spec_branch \"main\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "main"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"master\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "master"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"HEAD\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "HEAD"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"impl/123-x\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "impl/123-x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"a//b\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "a//b"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"a/.b\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "a/.b"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"feat/x.lock\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "feat/x.lock"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"..\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": ".."
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"a..b\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "a..b"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"x@{1}\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "x@{1}"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"feat/x.\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "feat/x."
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"feat/x/\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "feat/x/"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"a b\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "a b"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"129 chars\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field valid spec_branch \"128 chars\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "feat/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field invalid spec_branch \"\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": ""
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"-x\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "-x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \"/x\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": "/x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch \".x\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": ".x"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch 5",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": 5
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_branch true",
+      "kind": "field",
+      "input": {
+        "field": "spec_branch",
+        "value": true
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field valid spec_path \"docs/features/x/spec.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "docs/features/x/spec.md"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field valid spec_path null",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field invalid spec_path \"/etc/x.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "/etc/x.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"../x.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "../x.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"docs/../x.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "docs/../x.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"docs/ghp_abcdefghijklmnopqrstuvwxyz0123.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "docs/ghp_abcdefghijklmnopqrstuvwxyz0123.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": ""
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"a b.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "a b.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"161 chars\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"CON/x.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "CON/x.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field valid spec_path \"160 chars\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "docs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/aaaaaaaaaaaaaaaaaaaaaa.md"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "field invalid spec_path \"docs//x.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "docs//x.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"./x.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "./x.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"docs\\\\x.md\" (backslash)",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "docs\\x.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"C:/x.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "C:/x.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path \"docs/CON.md\"",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": "docs/CON.md"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "field invalid spec_path 5",
+      "kind": "field",
+      "input": {
+        "field": "spec_path",
+        "value": 5
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task valid spec link set",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "spec_branch": "feat/spec-x",
+        "spec_path": "docs/features/x/spec.md"
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid spec link null",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "spec_branch": null,
+        "spec_path": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task valid spec link mixed",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "spec_branch": "feat/spec-x",
+        "spec_path": null
+      },
+      "valid": true,
+      "errors": []
+    },
+    {
+      "name": "task invalid spec_branch too long",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "spec_branch": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "spec_path": null
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid spec_path too long",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "spec_branch": null,
+        "spec_path": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    },
+    {
+      "name": "task invalid spec_branch empty",
+      "kind": "task",
+      "input": {
+        "id": "01JD7QX3B5M8T0Q7K2M9A1B2CM",
+        "name": "Valid base",
+        "created": "2026-11-01T08:00:00.000Z",
+        "updated": "2026-11-01T08:00:00.000Z",
+        "code": 99,
+        "status": "active",
+        "section": "todo",
+        "priority": "high",
+        "size": "1hr",
+        "profile": "personal",
+        "due": null,
+        "remind": null,
+        "on_deck": false,
+        "done_when": null,
+        "next_action": null,
+        "last_worked": null,
+        "completed_on": null,
+        "notion_id": null,
+        "project": null,
+        "inbox": false,
+        "private": false,
+        "deleted_at": null,
+        "delegate": null,
+        "runner": null,
+        "agent": null,
+        "model": null,
+        "column": null,
+        "run_at": null,
+        "blocked_by": [],
+        "checks": [],
+        "body": "",
+        "body_rev": 0,
+        "rev": 1,
+        "spec_branch": "",
+        "spec_path": null
+      },
+      "valid": false,
+      "errors": [
+        "invalid"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=taskhub nightly export to tasks-export (timer)
+
+[Timer]
+# Times are UTC. Edit the zone for your host.
+OnCalendar=*-*-* 03:00:00 UTC
+Persistent=true
+Unit=taskhub-export.service
+
+[Install]
+WantedBy=timers.target

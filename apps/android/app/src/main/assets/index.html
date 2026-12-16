@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>taskhub</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="board" aria-label="Task board">
+  <section id="v-tasks" class="view">
+    <header id="ab" class="ab">
+      <button id="sync-chip" class="sync sl" type="button" aria-label="Synced. Tap to sync now."></button>
+      <p id="ab-title" class="st" aria-hidden="true"></p>
+      <button id="menu-btn" class="icon sl" type="button" aria-label="More options" aria-haspopup="menu" aria-expanded="false">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>
+      </button>
+    </header>
+    <div id="pager" role="tablist" aria-label="Section panes"></div>
+  </section>
+  <section id="v-agents" class="view" hidden></section>
+  <section id="v-search" class="view" hidden>
+    <div class="sbarx">
+      <button id="s-back" class="icon sl" type="button" aria-label="Close search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+      <label class="sfield"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="vh">Search tasks</span><input id="sq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="#180 or words…"></label>
+    </div>
+    <div id="s-results"></div>
+  </section>
+</main>
+<div id="mscrim" class="mscrim" hidden></div>
+<div id="menu" class="menu" role="menu" aria-label="More options" hidden>
+  <button role="menuitem" class="sl" data-mact="boardsheet"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Sections and filter</button>
+  <button role="menuitem" class="sl" data-mact="sync"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>Sync now</button>
+  <button role="menuitem" class="sl" data-mact="review"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></svg>Changes to review</button>
+  <button role="menuitem" class="sl" data-mact="devices"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Devices</button>
+</div>
+
+<nav id="ft" class="ft" aria-label="Main">
+  <div id="nav-hint" class="hint" role="status" hidden>Hold Tasks for sections</div>
+  <div class="nav">
+    <button class="ni sel" id="nav-tasks" type="button" data-to="tasks" aria-current="page" aria-label="Tasks" aria-description="Hold for sections, filter and grouping.">
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+      <span class="lbl" aria-hidden="true">Tasks</span>
+    </button>
+    <button class="ni" id="nav-agents" type="button" data-to="agents" aria-label="Agents">
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 21h6"/></svg><span id="agents-badge" class="badge" aria-hidden="true" hidden>0</span></span>
+      <span class="lbl" aria-hidden="true">Agents</span>
+    </button>
+    <button class="ni" id="nav-search" type="button" data-to="search" aria-label="Search">
+      <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>
+      <span class="lbl" aria-hidden="true">Search</span>
+    </button>
+  </div>
+  <button id="btn-add" class="fabn sl" type="button" aria-label="New task">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</nav>
+
+<section id="detail" aria-label="Task detail" aria-hidden="true" hidden>
+  <header class="d-top">
+    <button id="d-back" class="icon sl" aria-label="Back to board">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <span id="d-code" class="d-code"></span>
+  </header>
+  <div id="d-scroll">
+    <h1 id="d-title" class="d-title"></h1>
+    <dl id="d-fields" class="fields"></dl>
+    <div id="d-pipe"></div>
+    <div id="d-plan"></div>
+    <div id="d-runs"></div>
+    <p class="h3">Body</p>
+    <article id="d-body" class="mdp"></article>
+    <div id="d-edit"></div>
+  </div>
+  <div id="d-bar" class="bar"></div>
+</section>
+<section id="v-run" class="off" aria-label="Run detail" aria-hidden="true" hidden></section>
+
+<div id="scrim" class="off" hidden></div>
+<section id="capture" class="off" role="dialog" aria-modal="true" aria-label="New task" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <form id="cap-form" autocomplete="off">
+    <h2>New task</h2>
+    <label for="cap-name">Name</label>
+    <input id="cap-name" type="text" maxlength="256" enterkeyhint="next" required>
+    <label for="cap-text">Text (optional)</label>
+    <textarea id="cap-text" rows="4"></textarea>
+    <div class="cap-row">
+      <div><label for="cap-section">Section</label><select id="cap-section"></select></div>
+      <div><label for="cap-prio">Priority</label>
+        <select id="cap-prio"><option value="">No priority</option><option value="low">Low</option><option value="med">Med</option><option value="high">High</option></select></div>
+    </div>
+    <div id="cap-chips" class="chips" role="group" aria-label="Needs the network">
+      <button type="button" id="cap-project">Project</button>
+      <button type="button" id="cap-delegate">Delegate</button>
+    </div>
+    <p id="cap-note"></p>
+    <div class="cap-act">
+      <button type="button" id="cap-cancel">Cancel</button>
+      <button type="submit" id="cap-save">Save</button>
+    </div>
+  </form>
+</section>
+<section id="review" class="off" role="dialog" aria-modal="true" aria-label="Changes to review" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <h2>Changes to review</h2>
+  <ul id="rv-list"></ul>
+  <div class="cap-act"><button type="button" id="rv-close">Close</button></div>
+</section>
+<section id="msheet" class="sheet" role="dialog" aria-modal="true" hidden></section>
+<div id="mdlg" class="dlg" role="alertdialog" aria-modal="true" hidden></div>
+
+<section id="devices" class="off" role="dialog" aria-modal="true" aria-label="Devices" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <h2>Devices</h2>
+  <ul id="dv-list"></ul>
+  <div class="cap-act">
+    <button type="button" id="dv-close">Close</button>
+    <button type="button" id="dv-pair">Change hub</button>
+    <button type="button" id="dv-revoke">Revoke this device</button>
+  </div>
+  <div id="dv-confirm" hidden>
+    <p>This phone loses access and you must pair it again.</p>
+    <div class="cap-act"><button type="button" id="dv-no">Cancel</button><button type="button" id="dv-yes">Revoke</button></div>
+  </div>
+  <div id="dv-offline" class="callout warn" hidden>
+    <b>Hub unreachable</b>
+    <p>Cannot revoke on the hub while offline. You can still clear pairing on this phone.</p>
+    <div class="cap-act">
+      <button type="button" id="dv-off-cancel">Cancel</button>
+      <button type="button" id="dv-local">Unpair locally</button>
+    </div>
+  </div>
+</section>
+
+<div id="snack" role="status" aria-live="polite" hidden></div>
+<div id="sr-live" class="vh" aria-live="polite"></div>
+<span id="nn-offline" class="vh">Start run needs network</span>
+<script src="app.js"></script>
+<script src="runs.js"></script>
+</body>
+</html>

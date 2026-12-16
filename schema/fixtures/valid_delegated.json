@@ -1,0 +1,40 @@
+{
+  "id": "01JD7QX3B5M8T0Q7K2M9A1B2C4",
+  "name": "Add fuzzy search",
+  "created": "2026-11-01T08:00:00.000Z",
+  "updated": "2026-11-01T08:00:00.000Z",
+  "code": 180,
+  "status": "active",
+  "section": "working",
+  "priority": "med",
+  "size": "1hr",
+  "profile": "personal",
+  "due": null,
+  "remind": null,
+  "on_deck": false,
+  "done_when": null,
+  "next_action": null,
+  "last_worked": null,
+  "completed_on": null,
+  "notion_id": null,
+  "project": "demo",
+  "inbox": false,
+  "private": false,
+  "deleted_at": null,
+  "delegate": true,
+  "runner": "runner-a",
+  "agent": "crew-builder",
+  "model": "sonnet",
+  "column": "ready",
+  "run_at": "2026-11-20T15:00:00.000Z",
+  "blocked_by": [
+    "01JD7QX3B5M8T0Q7K2M9A1B2C3"
+  ],
+  "checks": [
+    "lint",
+    "unit"
+  ],
+  "body": "",
+  "body_rev": 0,
+  "rev": 7
+}

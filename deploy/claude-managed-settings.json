@@ -1,0 +1,15 @@
+{
+  "allowManagedHooksOnly": true,
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false
+  },
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(//proc/**)",
+      "Read(//etc/taskworker/**)"
+    ]
+  }
+}

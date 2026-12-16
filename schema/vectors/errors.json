@@ -1,0 +1,14 @@
+{
+  "unauthorized": 401,
+  "forbidden": 403,
+  "read_only": 403,
+  "not_found": 404,
+  "conflict": 409,
+  "stale_epoch": 409,
+  "not_running": 409,
+  "too_large": 413,
+  "upgrade_required": 426,
+  "not_ready": 422,
+  "rejected": 422,
+  "cap_reached": 200
+}

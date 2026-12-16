@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskhub.local/schema/records.schema.json",
+  "title": "Records and ops",
+  "description": "Section, project, column and the outbox ops create and set. Use $defs by name.",
+  "$defs": {
+    "ulid": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+    "name_ref": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9.:-]{0,63}$" },
+    "iso_ms_z": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "hex_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "text2k": { "type": "string", "maxLength": 2048 },
+
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "icon", "color", "order", "archived"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "icon": { "type": "string", "maxLength": 2048 },
+        "color": { "$ref": "#/$defs/hex_color" },
+        "order": { "type": "integer" },
+        "description": { "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }] },
+        "archived": { "type": "boolean" },
+        "rev": { "type": "integer", "minimum": 1 }
+      }
+    },
+
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "default_runner", "order", "archived"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name_ref" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "repo": { "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }] },
+        "plan_dir": {
+          "description": "Repo-relative folder that holds the plan bundle (REQ-F025). No leading slash, no .., no backslash.",
+          "oneOf": [{ "type": "string", "minLength": 1, "maxLength": 160 }, { "type": "null" }]
+        },
+        "default_runner": { "oneOf": [{ "$ref": "#/$defs/name_ref" }, { "type": "null" }] },
+        "runner_config": {
+          "description": "Per runner name: optional default agent and model.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name_ref" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "agent": { "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }] },
+              "model": { "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }] }
+            }
+          }
+        },
+        "checks": {
+          "description": "Map of check name to command. Only the owner scope edits it. A task never holds a command.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name_ref" },
+          "additionalProperties": { "$ref": "#/$defs/text2k" }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "timeout_min": { "type": "integer", "minimum": 1 },
+            "stale_min": { "type": "integer", "minimum": 1 },
+            "runs_per_day": { "type": "integer", "minimum": 0 },
+            "max_diff_lines": { "type": "integer", "minimum": 1 },
+            "max_fix_rounds": { "type": "integer", "minimum": 0 },
+            "max_attempts": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "auto_accept": { "type": "boolean", "default": false },
+        "icon": { "oneOf": [{ "type": "string", "maxLength": 2048 }, { "type": "null" }] },
+        "color": { "oneOf": [{ "$ref": "#/$defs/hex_color" }, { "type": "null" }] },
+        "order": { "type": "integer" },
+        "archived": { "type": "boolean" },
+        "rev": { "type": "integer", "minimum": 1 }
+      }
+    },
+
+    "column": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "stage", "order", "trigger", "archived"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name_ref" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "stage": { "enum": ["idea", "spec", "plan", "ready", "run", "review", "done"] },
+        "order": { "type": "integer" },
+        "trigger": { "enum": ["manual", "auto"] },
+        "system_prompt": { "oneOf": [{ "type": "string", "maxLength": 2048 }, { "type": "null" }] },
+        "on_success": { "oneOf": [{ "$ref": "#/$defs/name_ref" }, { "type": "null" }] },
+        "on_failure": { "oneOf": [{ "$ref": "#/$defs/name_ref" }, { "type": "null" }] },
+        "gate": { "oneOf": [{ "type": "string", "maxLength": 200 }, { "type": "null" }] },
+        "archived": { "type": "boolean" }
+      }
+    },
+
+    "set_field_names": {
+      "$comment": "Fields with path = set in write_table.json. A test keeps this list equal to the table.",
+      "enum": [
+        "section", "priority", "due",
+        "name", "status", "size", "profile", "remind", "on_deck", "done_when",
+        "next_action", "last_worked", "project",
+        "private",
+        "delegate", "runner", "agent", "checks", "run_at", "blocked_by",
+        "model", "spec_branch", "spec_path"
+      ]
+    },
+
+    "op_create": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op_id", "kind", "task", "fields", "client_at", "schema"],
+      "properties": {
+        "op_id": { "$ref": "#/$defs/ulid" },
+        "kind": { "const": "create" },
+        "task": { "$ref": "#/$defs/ulid" },
+        "fields": {
+          "type": "object",
+          "required": ["name"],
+          "propertyNames": { "$ref": "#/$defs/set_field_names" },
+          "properties": { "name": { "type": "string", "minLength": 1, "maxLength": 256 } }
+        },
+        "client_at": { "$ref": "#/$defs/iso_ms_z" },
+        "schema": { "type": "integer", "minimum": 1 }
+      }
+    },
+
+    "op_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op_id", "kind", "task", "field", "old", "new", "client_at", "schema"],
+      "properties": {
+        "op_id": { "$ref": "#/$defs/ulid" },
+        "kind": { "const": "set" },
+        "task": { "$ref": "#/$defs/ulid" },
+        "field": { "$ref": "#/$defs/set_field_names" },
+        "old": { "description": "Compare-and-set value. Lists in canonical JSON text." },
+        "new": { "description": "New value. Lists in canonical JSON text." },
+        "client_at": { "$ref": "#/$defs/iso_ms_z" },
+        "schema": { "type": "integer", "minimum": 1 }
+      }
+    },
+
+    "op": {
+      "oneOf": [{ "$ref": "#/$defs/op_create" }, { "$ref": "#/$defs/op_set" }]
+    }
+  }
+}

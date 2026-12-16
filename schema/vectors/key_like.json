@@ -1,0 +1,277 @@
+{
+ "doc": "Shared key_like vectors (T017). Strings are synthetic and fake. Hub, CLI, worker, exporter and schema tests assert every row against the key_like_regex from limits.json.",
+ "rows": [
+  {
+   "name": "sk- prefix",
+   "text": "sk-a1B2c3D4e5F6g7H8i9J0",
+   "flagged": true
+  },
+  {
+   "name": "sk- prefix, lowercase repeat",
+   "text": "sk-a1b2a1b2a1b2a1b2a1b2a1b2",
+   "flagged": true
+  },
+  {
+   "name": "sk- prefix, mixed repeat",
+   "text": "sk-A1b2A1b2A1b2A1b2A1b2A1b2A1b2A1b2",
+   "flagged": true
+  },
+  {
+   "name": "sk- prefix, uppercase only",
+   "text": "sk-QQQQQQQQQQQQQQQQQQQQQQQQ",
+   "flagged": true
+  },
+  {
+   "name": "sk-ant oat prefix",
+   "text": "sk-ant-oat01-QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+   "flagged": true
+  },
+  {
+   "name": "sk- short run",
+   "text": "sk-A1b2A1b2A1b2A1b2",
+   "flagged": true
+  },
+  {
+   "name": "ghp_ prefix",
+   "text": "ghp_A1b2C3d4E5f6G7h8I9j0K1l2",
+   "flagged": true
+  },
+  {
+   "name": "ghp_ prefix, long lowercase",
+   "text": "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "flagged": true
+  },
+  {
+   "name": "ghp_ prefix, Q1 repeat",
+   "text": "ghp_Q1Q1Q1Q1Q1Q1Q1Q1Q1Q1Q1Q1Q1Q1Q1",
+   "flagged": true
+  },
+  {
+   "name": "AKIA prefix",
+   "text": "AKIAABCDEFGHIJKLMNOP",
+   "flagged": true
+  },
+  {
+   "name": "xoxb- prefix",
+   "text": "xoxb-1234567890-abcdef",
+   "flagged": true
+  },
+  {
+   "name": "JWT shape",
+   "text": "eyJhbGciOiJIUzI1.eyJzdWIiOiIxMjM0.SflKxwRJSMeKKF2QT4",
+   "flagged": true
+  },
+  {
+   "name": "JWT shape, 20 char parts",
+   "text": "eyJaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbb.cccccccccccccccccccc",
+   "flagged": true
+  },
+  {
+   "name": "PEM private key header",
+   "text": "-----BEGIN RSA PRIVATE KEY-----",
+   "flagged": true
+  },
+  {
+   "name": "hex 40",
+   "text": "0123456789abcdef0123456789abcdef01234567",
+   "flagged": true,
+   "via": "hex40"
+  },
+  {
+   "name": "hex 64 uppercase",
+   "text": "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789",
+   "flagged": true,
+   "via": "hex40"
+  },
+  {
+   "name": "hex 40 in a sentence",
+   "text": "commit 0123456789abcdef0123456789abcdef01234567 here",
+   "flagged": true,
+   "via": "hex40"
+  },
+  {
+   "name": "32 char run digit lower upper",
+   "text": "Zk3pQ9vLm2Xr7TnB4wYc8HdJ5sGa1UeF",
+   "flagged": true
+  },
+  {
+   "name": "40 char mixed random token (fake)",
+   "text": "k3Jd9QxLm2Vr7TnB4wYc8HdJ5sGa1UeFzP0qXy6M",
+   "flagged": true
+  },
+  {
+   "name": "mixed token with hyphen and underscore",
+   "text": "aB3_dE5-fG7_hI9-jK1_lM3-nO5_pQ7-rS9_tU1-vW3",
+   "flagged": true
+  },
+  {
+   "name": "long token inside a sentence",
+   "text": "Use the token Zk3pQ9vLm2Xr7TnB4wYc8HdJ5sGa1UeF for the call.",
+   "flagged": true
+  },
+  {
+   "name": "long token after a colon",
+   "text": "note: k3Jd9QxLm2Vr7TnB4wYc8HdJ5sGa1UeFzP0qXy6M",
+   "flagged": true
+  },
+  {
+   "name": "snake_case migration name",
+   "text": "20260101_add_widget_columns_and_indexes.sql",
+   "flagged": false
+  },
+  {
+   "name": "34 char snake_case name",
+   "text": "20260101000001_add_widgets_table",
+   "flagged": false
+  },
+  {
+   "name": "task path with kebab name",
+   "text": "tasks/T004-push-guards-revs-race-active-run.md",
+   "flagged": false
+  },
+  {
+   "name": "32+ lowercase and digits",
+   "text": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8",
+   "flagged": false
+  },
+  {
+   "name": "32+ uppercase and digits",
+   "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+   "flagged": false
+  },
+  {
+   "name": "31 uppercase and a digit",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ1",
+   "flagged": false
+  },
+  {
+   "name": "digit then 40 uppercase",
+   "text": "1QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+   "flagged": false
+  },
+  {
+   "name": "32+ lowercase no digit",
+   "text": "internationalization-and-localization",
+   "flagged": false
+  },
+  {
+   "name": "30 uppercase and a digit",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ1",
+   "flagged": false
+  },
+  {
+   "name": "capital word then space then lowercase run",
+   "text": "Hello 20260101000001_add_widgets_table_v2_final",
+   "flagged": false
+  },
+  {
+   "name": "sentence",
+   "text": "fix the mouse crash",
+   "flagged": false
+  },
+  {
+   "name": "ULID 26 chars",
+   "text": "01JD7QX3B5M8T0Q7K2M9A1B2C3",
+   "flagged": false
+  },
+  {
+   "name": "url",
+   "text": "https://example.com/some/path",
+   "flagged": false
+  },
+  {
+   "name": "short id",
+   "text": "short-id-123",
+   "flagged": false
+  },
+  {
+   "name": "hex 39",
+   "text": "0123456789abcdef0123456789abcdef0123456",
+   "flagged": true
+  },
+  {
+   "name": "hex32 alone",
+   "text": "d41d8cd98f00b204e9800998ecf8427e",
+   "flagged": true,
+   "via": "hex32"
+  },
+  {
+   "name": "hex32 in a sentence",
+   "text": "checksum d41d8cd98f00b204e9800998ecf8427e done",
+   "flagged": true,
+   "via": "hex32"
+  },
+  {
+   "name": "hex32 uppercase",
+   "text": "D41D8CD98F00B204E9800998ECF8427E",
+   "flagged": true,
+   "via": "hex32"
+  },
+  {
+   "name": "hex32 mixed case",
+   "text": "d41D8cd98F00b204E9800998ecf8427e",
+   "flagged": true,
+   "via": "hex32"
+  },
+  {
+   "name": "hex32 with hyphen boundaries",
+   "text": "id-d41d8cd98f00b204e9800998ecf8427e-x",
+   "flagged": true,
+   "via": "hex32"
+  },
+  {
+   "name": "hex32 after non-ASCII letter",
+   "text": "éd41d8cd98f00b204e9800998ecf8427e",
+   "flagged": true,
+   "via": "hex32"
+  },
+  {
+   "name": "hex32 before non-ASCII letter",
+   "text": "d41d8cd98f00b204e9800998ecf8427eé",
+   "flagged": true,
+   "via": "hex32"
+  },
+  {
+   "name": "SK plus 32 hex lowercase",
+   "text": "SK0123456789abcdef0123456789abcdef",
+   "flagged": true,
+   "via": "twilio"
+  },
+  {
+   "name": "SK plus 32 hex mixed case",
+   "text": "SK0123456789aBcDeF0123456789aBcDeF",
+   "flagged": true,
+   "via": "twilio"
+  },
+  {
+   "name": "UUID with dashes",
+   "text": "123e4567-e89b-12d3-a456-426614174000",
+   "flagged": false
+  },
+  {
+   "name": "hex31",
+   "text": "d41d8cd98f00b204e9800998ecf8427",
+   "flagged": false
+  },
+  {
+   "name": "hex32 glued to letter before",
+   "text": "xd41d8cd98f00b204e9800998ecf8427e",
+   "flagged": false
+  },
+  {
+   "name": "hex32 glued to underscore suffix",
+   "text": "d41d8cd98f00b204e9800998ecf8427e_a",
+   "flagged": false
+  },
+  {
+   "name": "hex 33 lowercase",
+   "text": "d41d8cd98f00b204e9800998ecf8427ea",
+   "flagged": true
+  },
+  {
+   "name": "SK plus 31 hex",
+   "text": "SK0123456789abcdef0123456789abcde",
+   "flagged": false
+  }
+ ]
+}

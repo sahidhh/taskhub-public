@@ -1,0 +1,23 @@
+# edit paths and user for your host
+[Unit]
+Description=taskhub nightly export to tasks-export
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=taskbox
+Group=taskbox
+# Non-secret settings only (hub URLs, ntfy URL, and PATHS to token files). Never put a token here.
+EnvironmentFile=/etc/taskhub/box.env
+# box.env must set EXPORT_REMOTE, the git remote of the export repo, for example git@github.com:OWNER/REPO.git
+WorkingDirectory=/opt/taskhub
+ExecStart=/usr/bin/python3 /opt/taskhub/export/nightly.py --repo /var/lib/taskhub/tasks-export --remote ${EXPORT_REMOTE}
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/taskhub
+TimeoutStartSec=30min
+
+[Install]
+WantedBy=multi-user.target

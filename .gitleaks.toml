@@ -1,0 +1,18 @@
+# gitleaks config for this repository.
+# The hub, CLI, worker and Android app all ship a secret detector (the "key-like" scanner).
+# Its test vectors must contain strings that look like real keys. They are fake:
+# sequential or repeated characters, never issued by any provider.
+title = "taskhub gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake key-shaped vectors for the secret-detector tests"
+paths = [
+  '''schema/vectors/key_like\.json''',
+  '''schema/vectors/validation\.json''',
+  '''schema/vectors/runs\.json''',
+  '''apps/android/app/src/test/resources/validation\.json''',
+  '''apps/android/test/vectors\.json''',
+]

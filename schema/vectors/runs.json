@@ -1,0 +1,2886 @@
+{
+  "version": 1,
+  "plan": [
+    {
+      "name": "three steps with heading",
+      "input": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+      "steps": [
+        {
+          "n": 1,
+          "title": "add dep"
+        },
+        {
+          "n": 2,
+          "title": "fuzzy match"
+        },
+        {
+          "n": 3,
+          "title": "tests"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "empty text",
+      "input": "",
+      "steps": [],
+      "errors": []
+    },
+    {
+      "name": "prose only is ignored",
+      "input": "Just words\n- a bullet\n",
+      "steps": [],
+      "errors": []
+    },
+    {
+      "name": "CRLF lines",
+      "input": "- S1 - one\r\n- S2 - two\r\n",
+      "steps": [
+        {
+          "n": 1,
+          "title": "one"
+        },
+        {
+          "n": 2,
+          "title": "two"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "twelve steps ok",
+      "input": "- S1 - step 1\n- S2 - step 2\n- S3 - step 3\n- S4 - step 4\n- S5 - step 5\n- S6 - step 6\n- S7 - step 7\n- S8 - step 8\n- S9 - step 9\n- S10 - step 10\n- S11 - step 11\n- S12 - step 12\n",
+      "steps": [
+        {
+          "n": 1,
+          "title": "step 1"
+        },
+        {
+          "n": 2,
+          "title": "step 2"
+        },
+        {
+          "n": 3,
+          "title": "step 3"
+        },
+        {
+          "n": 4,
+          "title": "step 4"
+        },
+        {
+          "n": 5,
+          "title": "step 5"
+        },
+        {
+          "n": 6,
+          "title": "step 6"
+        },
+        {
+          "n": 7,
+          "title": "step 7"
+        },
+        {
+          "n": 8,
+          "title": "step 8"
+        },
+        {
+          "n": 9,
+          "title": "step 9"
+        },
+        {
+          "n": 10,
+          "title": "step 10"
+        },
+        {
+          "n": 11,
+          "title": "step 11"
+        },
+        {
+          "n": 12,
+          "title": "step 12"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "thirteen steps",
+      "input": "- S1 - step 1\n- S2 - step 2\n- S3 - step 3\n- S4 - step 4\n- S5 - step 5\n- S6 - step 6\n- S7 - step 7\n- S8 - step 8\n- S9 - step 9\n- S10 - step 10\n- S11 - step 11\n- S12 - step 12\n- S13 - step 13\n",
+      "steps": [
+        {
+          "n": 1,
+          "title": "step 1"
+        },
+        {
+          "n": 2,
+          "title": "step 2"
+        },
+        {
+          "n": 3,
+          "title": "step 3"
+        },
+        {
+          "n": 4,
+          "title": "step 4"
+        },
+        {
+          "n": 5,
+          "title": "step 5"
+        },
+        {
+          "n": 6,
+          "title": "step 6"
+        },
+        {
+          "n": 7,
+          "title": "step 7"
+        },
+        {
+          "n": 8,
+          "title": "step 8"
+        },
+        {
+          "n": 9,
+          "title": "step 9"
+        },
+        {
+          "n": 10,
+          "title": "step 10"
+        },
+        {
+          "n": 11,
+          "title": "step 11"
+        },
+        {
+          "n": 12,
+          "title": "step 12"
+        }
+      ],
+      "errors": [
+        "bad_number",
+        "too_many_steps"
+      ]
+    },
+    {
+      "name": "missing title",
+      "input": "- S1 -\n- S2 - ok\n",
+      "steps": [
+        {
+          "n": 2,
+          "title": "ok"
+        }
+      ],
+      "errors": [
+        "bad_line"
+      ]
+    },
+    {
+      "name": "wrong separator",
+      "input": "- S1: title\n",
+      "steps": [],
+      "errors": [
+        "bad_line"
+      ]
+    },
+    {
+      "name": "step zero",
+      "input": "- S0 - nope\n",
+      "steps": [],
+      "errors": [
+        "bad_number"
+      ]
+    },
+    {
+      "name": "duplicate number",
+      "input": "- S1 - a\n- S1 - b\n",
+      "steps": [
+        {
+          "n": 1,
+          "title": "a"
+        }
+      ],
+      "errors": [
+        "duplicate_number"
+      ]
+    },
+    {
+      "name": "title too long",
+      "input": "- S1 - xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+      "steps": [],
+      "errors": [
+        "title_too_long"
+      ]
+    },
+    {
+      "name": "title at cap",
+      "input": "- S1 - xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+      "steps": [
+        {
+          "n": 1,
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "out of order numbers kept",
+      "input": "- S2 - b\n- S1 - a\n",
+      "steps": [
+        {
+          "n": 2,
+          "title": "b"
+        },
+        {
+          "n": 1,
+          "title": "a"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "ready": [
+    {
+      "name": "all rules pass",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 1 not delegated",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": null,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "not_delegated"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 1 no project",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": null,
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": null,
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "no_project"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 1 project missing",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": null,
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "project_missing"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 1 project without repo",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": null,
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "no_repo"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 1 bad runner name",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "bad runner;rm",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "bad_runner"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 1 no runner",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": null,
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "bad_runner"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 1 bad agent name",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": "a b",
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "bad_agent"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 1 bad model name",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": "$(x)"
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "bad_model"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 2 empty done_when",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "  ",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "no_done_when"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 no spec",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": null,
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "no_spec"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 no plan",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": null,
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "no_plan"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 repo plan replaces plan doc",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": true
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": null,
+        "blockers": {}
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 4 thirteen steps",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "- S1 - step 1\n- S2 - step 2\n- S3 - step 3\n- S4 - step 4\n- S5 - step 5\n- S6 - step 6\n- S7 - step 7\n- S8 - step 8\n- S9 - step 9\n- S10 - step 10\n- S11 - step 11\n- S12 - step 12\n- S13 - step 13\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "too_many_steps"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 4 plan without steps",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "just words",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "plan_invalid"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 4 malformed step line",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n- S4 -\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "plan_invalid"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 4 spec plus plan over 32 KB",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b ",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "too_large"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 4 spec plus plan exactly 32 KB",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 5 unknown check",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit",
+            "e2e"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "unknown_check"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 6 unknown blocker",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": [
+            "01JD7QX3B5M8T0Q7K2M9A1B2C2"
+          ]
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "unknown_blocker"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 6 undone blocker passes with queued reason",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": [
+            "01JD7QX3B5M8T0Q7K2M9A1B2C1"
+          ]
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {
+          "01JD7QX3B5M8T0Q7K2M9A1B2C1": {
+            "status": "active",
+            "code": 176
+          }
+        }
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": "waiting for #176"
+    },
+    {
+      "name": "rule 6 done blocker passes",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": [
+            "01JD7QX3B5M8T0Q7K2M9A1B2C1"
+          ]
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {
+          "01JD7QX3B5M8T0Q7K2M9A1B2C1": {
+            "status": "done",
+            "code": 176
+          }
+        }
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 7 key-like string in spec",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "use key sk-TESTTESTTESTTESTTEST1234",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "key_like"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 7 key-like string in done_when",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "sk-TESTTESTTESTTESTTEST1234",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "key_like"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 7 ULID is not key-like",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "see task 01JD7QX3B5M8T0Q7K2M9A1B2C1",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 8 private task",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": true,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "private"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 bundle replaces plan doc",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "",
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": null,
+          "spec_text": null,
+          "steps_error": null,
+          "step_count": 1,
+          "total_bytes": 120,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 no plan doc and no bundle",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": null,
+        "blockers": {},
+        "bundle": null
+      },
+      "ok": false,
+      "reasons": [
+        "no_plan"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 plan doc and bundle conflict",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - hello (T001)\n",
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": null,
+          "spec_text": null,
+          "steps_error": null,
+          "step_count": 1,
+          "total_bytes": 120,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": false,
+      "reasons": [
+        "plan_conflict"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "two rules fail together keep rule order",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": true,
+          "done_when": null,
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": "# Plan\n\n- S1 - add dep\n- S2 - fuzzy match\n- S3 - tests\n",
+        "blockers": {}
+      },
+      "ok": false,
+      "reasons": [
+        "no_done_when",
+        "private"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 blank spec doc and bundle spec_path counts as spec",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "  ",
+        "plan": null,
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": "docs/x.md",
+          "spec_text": null,
+          "steps_error": null,
+          "step_count": 1,
+          "total_bytes": 120,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 blank spec doc and bundle spec.md counts as spec",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "",
+        "plan": null,
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": null,
+          "spec_text": "# Spec\n",
+          "steps_error": null,
+          "step_count": 1,
+          "total_bytes": 120,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 blank spec doc and bundle without spec",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "",
+        "plan": null,
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": null,
+          "spec_text": null,
+          "steps_error": null,
+          "step_count": 1,
+          "total_bytes": 120,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": false,
+      "reasons": [
+        "no_spec"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 3 bundle spec_path and no spec doc at all",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": null,
+        "plan": null,
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": "docs/x.md",
+          "spec_text": null,
+          "steps_error": null,
+          "step_count": 1,
+          "total_bytes": 120,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": true,
+      "reasons": [],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 4 bundle steps_error gives plan_invalid",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": null,
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": null,
+          "spec_text": null,
+          "steps_error": [
+            "bad_line"
+          ],
+          "step_count": 0,
+          "total_bytes": 120,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": false,
+      "reasons": [
+        "plan_invalid"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 4 bundle too_many_steps error",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": null,
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": null,
+          "spec_text": null,
+          "steps_error": [
+            "too_many_steps"
+          ],
+          "step_count": 12,
+          "total_bytes": 120,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": false,
+      "reasons": [
+        "too_many_steps"
+      ],
+      "queued_reason": null
+    },
+    {
+      "name": "rule 4 bundle total_bytes over the limit gives too_large",
+      "input": {
+        "task": {
+          "name": "Fuzzy search",
+          "delegate": true,
+          "project": "demo",
+          "private": false,
+          "done_when": "search() finds near matches",
+          "body": "",
+          "checks": [
+            "unit"
+          ],
+          "blocked_by": []
+        },
+        "project": {
+          "repo": "git@host:demo.git",
+          "checks": {
+            "unit": "pytest -q",
+            "lint": "ruff check ."
+          },
+          "repo_plan": false
+        },
+        "triple": {
+          "runner": "runner-b",
+          "agent": null,
+          "model": null
+        },
+        "spec": "Add fuzzy match.",
+        "plan": null,
+        "blockers": {},
+        "bundle": {
+          "layout": "tier3",
+          "spec_path": null,
+          "spec_text": null,
+          "steps_error": null,
+          "step_count": 1,
+          "total_bytes": 262145,
+          "texts": [
+            "# Plan\n\n- S1 - hello (T001)\n"
+          ]
+        }
+      },
+      "ok": false,
+      "reasons": [
+        "too_large"
+      ],
+      "queued_reason": null
+    }
+  ],
+  "resolve": [
+    {
+      "name": "project defaults fill all",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": null,
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-b",
+          "agent": "scout",
+          "model": "small"
+        }
+      }
+    },
+    {
+      "name": "task runner beats project default",
+      "task": {
+        "runner": "runner-a",
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": null,
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-a",
+          "agent": "builder",
+          "model": null
+        }
+      }
+    },
+    {
+      "name": "task agent and model beat runner_config",
+      "task": {
+        "runner": null,
+        "agent": "ta",
+        "model": "tm"
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": null,
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-b",
+          "agent": "ta",
+          "model": "tm"
+        }
+      }
+    },
+    {
+      "name": "override runner beats task runner",
+      "task": {
+        "runner": "runner-b",
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "runner": "runner-a"
+      },
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-a",
+          "agent": "builder",
+          "model": null
+        }
+      }
+    },
+    {
+      "name": "runner change drops task agent and model",
+      "task": {
+        "runner": "runner-b",
+        "agent": "ta",
+        "model": "tm"
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "runner": "runner-a"
+      },
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-a",
+          "agent": "builder",
+          "model": null
+        }
+      }
+    },
+    {
+      "name": "runner change keeps override agent and model",
+      "task": {
+        "runner": "runner-b",
+        "agent": "ta",
+        "model": "tm"
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "runner": "runner-a",
+        "agent": "oa",
+        "model": "om"
+      },
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-a",
+          "agent": "oa",
+          "model": "om"
+        }
+      }
+    },
+    {
+      "name": "override to the same runner keeps task agent",
+      "task": {
+        "runner": "runner-b",
+        "agent": "ta",
+        "model": "tm"
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "runner": "runner-b"
+      },
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-b",
+          "agent": "ta",
+          "model": "tm"
+        }
+      }
+    },
+    {
+      "name": "override equal to project default runner keeps task agent",
+      "task": {
+        "runner": null,
+        "agent": "ta",
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "runner": "runner-b"
+      },
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-b",
+          "agent": "ta",
+          "model": "small"
+        }
+      }
+    },
+    {
+      "name": "override agent only",
+      "task": {
+        "runner": null,
+        "agent": "ta",
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "agent": "oa"
+      },
+      "scope": "device",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-b",
+          "agent": "oa",
+          "model": "small"
+        }
+      }
+    },
+    {
+      "name": "device may set runner and agent",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "runner": "runner-a",
+        "agent": "oa"
+      },
+      "scope": "device",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-a",
+          "agent": "oa",
+          "model": null
+        }
+      }
+    },
+    {
+      "name": "device model override is forbidden",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "model": "big"
+      },
+      "scope": "device",
+      "expect": {
+        "ok": false,
+        "error": "forbidden",
+        "field": "model"
+      }
+    },
+    {
+      "name": "web model override is forbidden",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "model": "big"
+      },
+      "scope": "web",
+      "expect": {
+        "ok": false,
+        "error": "forbidden",
+        "field": "model"
+      }
+    },
+    {
+      "name": "device null model override is no override",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "model": null
+      },
+      "scope": "device",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-b",
+          "agent": "scout",
+          "model": "small"
+        }
+      }
+    },
+    {
+      "name": "owner may set model",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "model": "big"
+      },
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "runner-b",
+          "agent": "scout",
+          "model": "big"
+        }
+      }
+    },
+    {
+      "name": "worker scope is forbidden",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": null,
+      "scope": "worker",
+      "expect": {
+        "ok": false,
+        "error": "forbidden",
+        "field": "scope"
+      }
+    },
+    {
+      "name": "no project",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": null,
+      "override": null,
+      "scope": "owner",
+      "expect": {
+        "ok": false,
+        "error": "invalid",
+        "field": "project"
+      }
+    },
+    {
+      "name": "no runner anywhere",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": null,
+        "runner_config": {}
+      },
+      "override": null,
+      "scope": "owner",
+      "expect": {
+        "ok": false,
+        "error": "invalid",
+        "field": "runner"
+      }
+    },
+    {
+      "name": "bad runner name",
+      "task": {
+        "runner": "bad name",
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": null,
+      "scope": "owner",
+      "expect": {
+        "ok": false,
+        "error": "invalid",
+        "field": "runner"
+      }
+    },
+    {
+      "name": "bad override agent name",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "runner-b",
+        "runner_config": {
+          "runner-b": {
+            "agent": "scout",
+            "model": "small"
+          },
+          "runner-a": {
+            "agent": "builder",
+            "model": null
+          }
+        }
+      },
+      "override": {
+        "agent": "x;y"
+      },
+      "scope": "owner",
+      "expect": {
+        "ok": false,
+        "error": "invalid",
+        "field": "agent"
+      }
+    },
+    {
+      "name": "bad configured model name",
+      "task": {
+        "runner": null,
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": "r1",
+        "runner_config": {
+          "r1": {
+            "model": "$x"
+          }
+        }
+      },
+      "override": null,
+      "scope": "owner",
+      "expect": {
+        "ok": false,
+        "error": "invalid",
+        "field": "model"
+      }
+    },
+    {
+      "name": "dotted runner name resolves",
+      "task": {
+        "runner": "claude.plan:v2",
+        "agent": null,
+        "model": null
+      },
+      "project": {
+        "default_runner": null,
+        "runner_config": null
+      },
+      "override": null,
+      "scope": "owner",
+      "expect": {
+        "ok": true,
+        "triple": {
+          "runner": "claude.plan:v2",
+          "agent": null,
+          "model": null
+        }
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "review result from run",
+      "result": "review",
+      "column": "run",
+      "expect": "review"
+    },
+    {
+      "name": "review result from review",
+      "result": "review",
+      "column": "review",
+      "expect": "review"
+    },
+    {
+      "name": "done from review",
+      "result": "done",
+      "column": "review",
+      "expect": "done"
+    },
+    {
+      "name": "rejected from review",
+      "result": "rejected",
+      "column": "review",
+      "expect": "plan"
+    },
+    {
+      "name": "failed from run",
+      "result": "failed",
+      "column": "run",
+      "expect": "plan"
+    },
+    {
+      "name": "failed from review",
+      "result": "failed",
+      "column": "review",
+      "expect": "plan"
+    },
+    {
+      "name": "cancel from run goes to ready",
+      "result": "cancelled",
+      "column": "run",
+      "expect": "ready"
+    },
+    {
+      "name": "cancel from review stays",
+      "result": "cancelled",
+      "column": "review",
+      "expect": null
+    },
+    {
+      "name": "manual move wins: failed after move to plan",
+      "result": "failed",
+      "column": "plan",
+      "expect": null
+    },
+    {
+      "name": "manual move wins: review result after move to ready",
+      "result": "review",
+      "column": "ready",
+      "expect": null
+    },
+    {
+      "name": "manual move wins: done after move to idea",
+      "result": "done",
+      "column": "idea",
+      "expect": null
+    },
+    {
+      "name": "manual move wins: cancel after move to spec",
+      "result": "cancelled",
+      "column": "spec",
+      "expect": null
+    },
+    {
+      "name": "task without column",
+      "result": "failed",
+      "column": null,
+      "expect": null
+    },
+    {
+      "name": "unknown result",
+      "result": "weird",
+      "column": "run",
+      "expect": null
+    }
+  ],
+  "states": [
+    {
+      "name": "start None -> queued",
+      "from": null,
+      "to": "queued",
+      "cause": "start",
+      "allowed": true
+    },
+    {
+      "name": "claim queued -> running",
+      "from": "queued",
+      "to": "running",
+      "cause": "claim",
+      "allowed": true
+    },
+    {
+      "name": "release running -> queued",
+      "from": "running",
+      "to": "queued",
+      "cause": "release",
+      "allowed": true
+    },
+    {
+      "name": "lease_expired running -> queued",
+      "from": "running",
+      "to": "queued",
+      "cause": "lease_expired",
+      "allowed": true
+    },
+    {
+      "name": "lease_lost_max running -> failed",
+      "from": "running",
+      "to": "failed",
+      "cause": "lease_lost_max",
+      "allowed": true
+    },
+    {
+      "name": "timeout running -> failed",
+      "from": "running",
+      "to": "failed",
+      "cause": "timeout",
+      "allowed": true
+    },
+    {
+      "name": "ask running -> needs-input",
+      "from": "running",
+      "to": "needs-input",
+      "cause": "ask",
+      "allowed": true
+    },
+    {
+      "name": "answer needs-input -> queued",
+      "from": "needs-input",
+      "to": "queued",
+      "cause": "answer",
+      "allowed": true
+    },
+    {
+      "name": "finish_review running -> review",
+      "from": "running",
+      "to": "review",
+      "cause": "finish_review",
+      "allowed": true
+    },
+    {
+      "name": "finish_failed running -> failed",
+      "from": "running",
+      "to": "failed",
+      "cause": "finish_failed",
+      "allowed": true
+    },
+    {
+      "name": "auto_accept running -> done",
+      "from": "running",
+      "to": "done",
+      "cause": "auto_accept",
+      "allowed": true
+    },
+    {
+      "name": "accept review -> done",
+      "from": "review",
+      "to": "done",
+      "cause": "accept",
+      "allowed": true
+    },
+    {
+      "name": "reject review -> rejected",
+      "from": "review",
+      "to": "rejected",
+      "cause": "reject",
+      "allowed": true
+    },
+    {
+      "name": "cancel queued -> cancelled",
+      "from": "queued",
+      "to": "cancelled",
+      "cause": "cancel",
+      "allowed": true
+    },
+    {
+      "name": "cancel running -> cancelled",
+      "from": "running",
+      "to": "cancelled",
+      "cause": "cancel",
+      "allowed": true
+    },
+    {
+      "name": "cancel needs-input -> cancelled",
+      "from": "needs-input",
+      "to": "cancelled",
+      "cause": "cancel",
+      "allowed": true
+    },
+    {
+      "name": "cancel review -> cancelled",
+      "from": "review",
+      "to": "cancelled",
+      "cause": "cancel",
+      "allowed": true
+    },
+    {
+      "name": "refused accept queued -> done",
+      "from": "queued",
+      "to": "done",
+      "cause": "accept",
+      "allowed": false
+    },
+    {
+      "name": "refused accept running -> done",
+      "from": "running",
+      "to": "done",
+      "cause": "accept",
+      "allowed": false
+    },
+    {
+      "name": "refused cancel review -> rejected",
+      "from": "review",
+      "to": "rejected",
+      "cause": "cancel",
+      "allowed": false
+    },
+    {
+      "name": "refused release done -> queued",
+      "from": "done",
+      "to": "queued",
+      "cause": "release",
+      "allowed": false
+    },
+    {
+      "name": "refused answer failed -> queued",
+      "from": "failed",
+      "to": "queued",
+      "cause": "answer",
+      "allowed": false
+    },
+    {
+      "name": "refused start cancelled -> queued",
+      "from": "cancelled",
+      "to": "queued",
+      "cause": "start",
+      "allowed": false
+    },
+    {
+      "name": "refused claim rejected -> running",
+      "from": "rejected",
+      "to": "running",
+      "cause": "claim",
+      "allowed": false
+    },
+    {
+      "name": "refused ask queued -> needs-input",
+      "from": "queued",
+      "to": "needs-input",
+      "cause": "ask",
+      "allowed": false
+    },
+    {
+      "name": "refused claim review -> running",
+      "from": "review",
+      "to": "running",
+      "cause": "claim",
+      "allowed": false
+    },
+    {
+      "name": "refused claim needs-input -> running",
+      "from": "needs-input",
+      "to": "running",
+      "cause": "claim",
+      "allowed": false
+    },
+    {
+      "name": "refused cancel done -> cancelled",
+      "from": "done",
+      "to": "cancelled",
+      "cause": "cancel",
+      "allowed": false
+    },
+    {
+      "name": "refused cancel failed -> cancelled",
+      "from": "failed",
+      "to": "cancelled",
+      "cause": "cancel",
+      "allowed": false
+    },
+    {
+      "name": "refused accept running -> review",
+      "from": "running",
+      "to": "review",
+      "cause": "accept",
+      "allowed": false
+    },
+    {
+      "name": "refused timeout queued -> failed",
+      "from": "queued",
+      "to": "failed",
+      "cause": "timeout",
+      "allowed": false
+    },
+    {
+      "name": "refused claim None -> running",
+      "from": null,
+      "to": "running",
+      "cause": "claim",
+      "allowed": false
+    },
+    {
+      "name": "refused nonsense running -> queued",
+      "from": "running",
+      "to": "queued",
+      "cause": "nonsense",
+      "allowed": false
+    },
+    {
+      "name": "resume review -> queued",
+      "from": "review",
+      "to": "queued",
+      "cause": "resume",
+      "allowed": true
+    },
+    {
+      "name": "resume failed -> queued",
+      "from": "failed",
+      "to": "queued",
+      "cause": "resume",
+      "allowed": true
+    },
+    {
+      "name": "merge review -> queued",
+      "from": "review",
+      "to": "queued",
+      "cause": "merge",
+      "allowed": true
+    },
+    {
+      "name": "merge failed -> queued",
+      "from": "failed",
+      "to": "queued",
+      "cause": "merge",
+      "allowed": true
+    },
+    {
+      "name": "merged running -> done",
+      "from": "running",
+      "to": "done",
+      "cause": "merged",
+      "allowed": true
+    },
+    {
+      "name": "split review -> queued",
+      "from": "review",
+      "to": "queued",
+      "cause": "split",
+      "allowed": true
+    },
+    {
+      "name": "split failed -> queued",
+      "from": "failed",
+      "to": "queued",
+      "cause": "split",
+      "allowed": true
+    },
+    {
+      "name": "apply_split running -> queued",
+      "from": "running",
+      "to": "queued",
+      "cause": "apply_split",
+      "allowed": true
+    },
+    {
+      "name": "recovery_abort running -> review",
+      "from": "running",
+      "to": "review",
+      "cause": "recovery_abort",
+      "allowed": true
+    },
+    {
+      "name": "recovery_abort queued -> review",
+      "from": "queued",
+      "to": "review",
+      "cause": "recovery_abort",
+      "allowed": true
+    },
+    {
+      "name": "recovery_abort needs-input -> review",
+      "from": "needs-input",
+      "to": "review",
+      "cause": "recovery_abort",
+      "allowed": true
+    },
+    {
+      "name": "refused resume running -> queued",
+      "from": "running",
+      "to": "queued",
+      "cause": "resume",
+      "allowed": false
+    },
+    {
+      "name": "refused resume done -> queued",
+      "from": "done",
+      "to": "queued",
+      "cause": "resume",
+      "allowed": false
+    },
+    {
+      "name": "refused merge queued -> queued",
+      "from": "queued",
+      "to": "queued",
+      "cause": "merge",
+      "allowed": false
+    },
+    {
+      "name": "refused merge cancelled -> queued",
+      "from": "cancelled",
+      "to": "queued",
+      "cause": "merge",
+      "allowed": false
+    },
+    {
+      "name": "refused merged review -> done",
+      "from": "review",
+      "to": "done",
+      "cause": "merged",
+      "allowed": false
+    },
+    {
+      "name": "refused merged queued -> done",
+      "from": "queued",
+      "to": "done",
+      "cause": "merged",
+      "allowed": false
+    },
+    {
+      "name": "refused split running -> queued",
+      "from": "running",
+      "to": "queued",
+      "cause": "split",
+      "allowed": false
+    },
+    {
+      "name": "refused split rejected -> queued",
+      "from": "rejected",
+      "to": "queued",
+      "cause": "split",
+      "allowed": false
+    },
+    {
+      "name": "refused apply_split review -> queued",
+      "from": "review",
+      "to": "queued",
+      "cause": "apply_split",
+      "allowed": false
+    },
+    {
+      "name": "refused apply_split failed -> queued",
+      "from": "failed",
+      "to": "queued",
+      "cause": "apply_split",
+      "allowed": false
+    },
+    {
+      "name": "refused recovery_abort failed -> review",
+      "from": "failed",
+      "to": "review",
+      "cause": "recovery_abort",
+      "allowed": false
+    },
+    {
+      "name": "refused recovery_abort done -> review",
+      "from": "done",
+      "to": "review",
+      "cause": "recovery_abort",
+      "allowed": false
+    },
+    {
+      "name": "apply_plan running -> done",
+      "from": "running",
+      "to": "done",
+      "cause": "apply_plan",
+      "allowed": true
+    },
+    {
+      "name": "refused apply_plan queued -> done",
+      "from": "queued",
+      "to": "done",
+      "cause": "apply_plan",
+      "allowed": false
+    },
+    {
+      "name": "refused apply_plan needs-input -> done",
+      "from": "needs-input",
+      "to": "done",
+      "cause": "apply_plan",
+      "allowed": false
+    },
+    {
+      "name": "refused apply_plan review -> done",
+      "from": "review",
+      "to": "done",
+      "cause": "apply_plan",
+      "allowed": false
+    },
+    {
+      "name": "refused apply_plan failed -> done",
+      "from": "failed",
+      "to": "done",
+      "cause": "apply_plan",
+      "allowed": false
+    },
+    {
+      "name": "refused apply_plan running -> review",
+      "from": "running",
+      "to": "review",
+      "cause": "apply_plan",
+      "allowed": false
+    },
+    {
+      "name": "refused apply_plan running -> failed",
+      "from": "running",
+      "to": "failed",
+      "cause": "apply_plan",
+      "allowed": false
+    }
+  ]
+}

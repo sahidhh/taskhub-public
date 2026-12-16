@@ -1,0 +1,74 @@
+[
+ {
+  "name": "move, at lacks section",
+  "input": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {\"name\":\"2026-01-01T00:00:00.000Z\"}\nupdated: \"2026-01-01T00:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n",
+  "key": "section",
+  "value": "\"working\"",
+  "now": "2026-10-21T12:00:00.000Z",
+  "expect": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"working\"\nat: {\"name\":\"2026-01-01T00:00:00.000Z\",\"section\":\"2026-10-21T12:00:00.000Z\"}\nupdated: \"2026-10-21T12:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n"
+ },
+ {
+  "name": "same value is no-op",
+  "input": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {\"name\":\"2026-01-01T00:00:00.000Z\"}\nupdated: \"2026-01-01T00:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n",
+  "key": "section",
+  "value": "\"todo\"",
+  "now": "2026-10-21T12:00:00.000Z",
+  "noop": true
+ },
+ {
+  "name": "at has section: replaced in place",
+  "input": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {\"section\":\"2026-01-01T00:00:00.000Z\",\"name\":\"2026-01-01T00:00:00.000Z\"}\nupdated: \"2026-01-01T00:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n",
+  "key": "section",
+  "value": "\"idea\"",
+  "now": "2026-10-21T12:00:00.000Z",
+  "expect": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"idea\"\nat: {\"section\":\"2026-10-21T12:00:00.000Z\",\"name\":\"2026-01-01T00:00:00.000Z\"}\nupdated: \"2026-10-21T12:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n"
+ },
+ {
+  "name": "absent key inserted before closing fence",
+  "input": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {\"name\":\"2026-01-01T00:00:00.000Z\"}\nupdated: \"2026-01-01T00:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n",
+  "key": "priority",
+  "value": "\"high\"",
+  "now": "2026-10-21T12:00:00.000Z",
+  "expect": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {\"name\":\"2026-01-01T00:00:00.000Z\",\"priority\":\"2026-10-21T12:00:00.000Z\"}\nupdated: \"2026-10-21T12:00:00.000Z\"\nx_unknown: [1, 2]\npriority: \"high\"\n---\n## Body\n\ntext\n"
+ },
+ {
+  "name": "empty at object",
+  "input": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {}\nupdated: \"2026-01-01T00:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n",
+  "key": "section",
+  "value": "\"pending\"",
+  "now": "2026-10-21T12:00:00.000Z",
+  "expect": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"pending\"\nat: {\"section\":\"2026-10-21T12:00:00.000Z\"}\nupdated: \"2026-10-21T12:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n"
+ },
+ {
+  "name": "CRLF kept",
+  "input": "---\r\nid: \"01A\"\r\ncode: \"#001\"\r\nname: \"Héllo\"\r\nstatus: \"active\"\r\nsection: \"todo\"\r\nat: {\"name\":\"2026-01-01T00:00:00.000Z\"}\r\nupdated: \"2026-01-01T00:00:00.000Z\"\r\nx_unknown: [1, 2]\r\n---\r\n## Body\r\n\r\ntext\r\n",
+  "key": "section",
+  "value": "\"working\"",
+  "now": "2026-10-21T12:00:00.000Z",
+  "expect": "---\r\nid: \"01A\"\r\ncode: \"#001\"\r\nname: \"Héllo\"\r\nstatus: \"active\"\r\nsection: \"working\"\r\nat: {\"name\":\"2026-01-01T00:00:00.000Z\",\"section\":\"2026-10-21T12:00:00.000Z\"}\r\nupdated: \"2026-10-21T12:00:00.000Z\"\r\nx_unknown: [1, 2]\r\n---\r\n## Body\r\n\r\ntext\r\n"
+ },
+ {
+  "name": "enum outside set rejected",
+  "input": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {\"name\":\"2026-01-01T00:00:00.000Z\"}\nupdated: \"2026-01-01T00:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n",
+  "key": "section",
+  "value": "\"Bogus Section\"",
+  "now": "2026-10-21T12:00:00.000Z",
+  "error": true
+ },
+ {
+  "name": "immutable key rejected",
+  "input": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {\"name\":\"2026-01-01T00:00:00.000Z\"}\nupdated: \"2026-01-01T00:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n",
+  "key": "id",
+  "value": "\"01B\"",
+  "now": "2026-10-21T12:00:00.000Z",
+  "error": true
+ },
+ {
+  "name": "null section allowed",
+  "input": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: \"todo\"\nat: {\"name\":\"2026-01-01T00:00:00.000Z\"}\nupdated: \"2026-01-01T00:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n",
+  "key": "section",
+  "value": "null",
+  "now": "2026-10-21T12:00:00.000Z",
+  "expect": "---\nid: \"01A\"\ncode: \"#001\"\nname: \"Héllo\"\nstatus: \"active\"\nsection: null\nat: {\"name\":\"2026-01-01T00:00:00.000Z\",\"section\":\"2026-10-21T12:00:00.000Z\"}\nupdated: \"2026-10-21T12:00:00.000Z\"\nx_unknown: [1, 2]\n---\n## Body\n\ntext\n"
+ }
+]

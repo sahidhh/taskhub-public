@@ -1,0 +1,48 @@
+{
+  "$comment": "Spec 6 and 4.2-4.4. Sizes are UTF-8 bytes unless the key says chars. schema_version is the integer every op carries as schema.",
+  "schema_version": 1,
+  "ops_per_request": 40,
+  "name_chars": 256,
+  "text_bytes": 2048,
+  "body_bytes": 65536,
+  "doc_bytes": 65536,
+  "note_bytes": 8192,
+  "spec_plus_plan_bytes": 32768,
+  "plan_max_steps": 12,
+  "plan_bundle_bytes": 262144,
+  "plan_bundle_files": 64,
+  "plan_path_chars": 160,
+  "plan_layouts": ["tier2", "tier3"],
+  "page": {
+    "tasks": { "default": 200, "max": 500 },
+    "changes": { "default": 200, "max": 1000 },
+    "runs": { "default": 50, "max": 100 }
+  },
+  "name_regex": "^[A-Za-z0-9][A-Za-z0-9.:-]{0,63}$",
+  "receipt_days": 90,
+  "outbox_max_age_days": 60,
+  "key_like_regex": "(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|eyJ[A-Za-z0-9_-]{10,1024}\\.[A-Za-z0-9_-]{10,1024}\\.[A-Za-z0-9_-]{10,1024}|-----BEGIN [A-Z ]*PRIVATE KEY-----|[A-Fa-f0-9]{40,}|(?<![A-Za-z0-9_])[A-Fa-f0-9]{32,39}(?![A-Za-z0-9_])|SK[0-9a-fA-F]{32}|(?<![A-Za-z0-9_-])(?=[A-Za-z_-]*[0-9])(?=[A-Z0-9_-]*[a-z])(?=[A-Za-z0-9_-]*[a-z0-9][A-Z])[A-Za-z0-9_-]{32,})",
+  "key_like_name_regex": "(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|eyJ[A-Za-z0-9_-]{10,1024}\\.[A-Za-z0-9_-]{10,1024}\\.[A-Za-z0-9_-]{10,1024}|-----BEGIN [A-Z ]*PRIVATE KEY-----)",
+  "key_like_name_doc": "Used for file names only. It is the explicit-prefix part of key_like_regex: sk-, gh[pousr]_, AKIA, xox, a JWT and a PEM header. It leaves out the 40+ hex and the generic 32+ run, because a normal name such as tasks/T004-push-guards-revs-race.md holds a long run of letters, digits and hyphens.",
+  "key_like_doc": "One shared pattern for tokens and keys. It matches: sk-... API keys (16+ chars after sk-); GitHub tokens ghp_/gho_/ghu_/ghs_/ghr_ (20+); AWS access key ids (AKIA + 16); Slack tokens xox[baprs]-; a JWT (three base64url parts of 10 to 1024 chars, starting eyJ); a PEM private-key header; 40+ hex characters; 32 to 39 hex characters with no letter, digit or underscore next to the run; a Twilio key (SK + 32 hex); a run of 32+ letters, digits, underscore or hyphen that holds a digit, a lowercase letter, and an uppercase letter that follows a lowercase letter or a digit (so snake_case and kebab-case names do not match, and a run in one case does not match). It does not match plain words or short ids. A ULID (26 chars) is below the 32 limit.",
+  "json_canonical": {
+    "applies_to": ["checks", "blocked_by"],
+    "rule": "A list field is sent and stored as compact JSON with no spaces after separators, items sorted ascending, no duplicates, UTF-8 characters not escaped.",
+    "separators": [",", ":"],
+    "sorted": true,
+    "unique": true,
+    "ensure_ascii": false,
+    "vectors": {
+      "canonical": ["[\"lint\",\"unit\"]", "[]"],
+      "not_canonical": [
+        "[\"lint\", \"unit\"]",
+        "[\"unit\",\"lint\"]",
+        "[\"lint\",\"lint\",\"unit\"]",
+        "[ \"lint\",\"unit\" ]"
+      ],
+      "normalize": [
+        { "input": ["unit", "lint", "unit"], "output": "[\"lint\",\"unit\"]" }
+      ]
+    }
+  }
+}

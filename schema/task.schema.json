@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskhub.local/schema/task.schema.json",
+  "title": "Task",
+  "description": "One task as the hub stores and exports it. Text limits: 2 KB (2048) for ordinary text, 256 characters for name, 64 KB for body. maxLength counts characters; the byte limit is checked in code. Docs (spec, plan, attach) live in task_docs, not in this record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "created", "updated", "rev"],
+  "$defs": {
+    "ulid": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+    "iso_ms_z": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "utc_datetime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+    },
+    "name_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.:-]{0,63}$"
+    },
+    "text2k": { "type": "string", "maxLength": 2048 },
+    "section_seed_ids": {
+      "$comment": "Seed section ids (the frozen list in vectors/legacy_labels.json). section on a task is a string reference to the sections table, not an enum.",
+      "enum": ["working", "pending", "todo", "idea", "enhancement", "backlog", "to-learn"]
+    }
+  },
+  "properties": {
+    "id": { "$ref": "#/$defs/ulid" },
+    "code": {
+      "description": "Integer in D1 and in the API. The export writes the string #NNN. Null until the hub assigns it.",
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "status": {
+      "type": ["string", "null"],
+      "enum": ["active", "done", "closed", "dropped", null]
+    },
+    "section": {
+      "description": "Reference to sections.id. Not an enum: new sections need no schema change.",
+      "oneOf": [{ "$ref": "#/$defs/name_ref" }, { "type": "null" }]
+    },
+    "priority": {
+      "type": ["string", "null"],
+      "enum": ["high", "med", "low", null]
+    },
+    "size": {
+      "type": ["string", "null"],
+      "enum": ["15min", "1hr", "halfday", null]
+    },
+    "profile": {
+      "type": ["string", "null"],
+      "enum": ["work", "personal", null]
+    },
+    "due": {
+      "oneOf": [
+        { "$ref": "#/$defs/date" },
+        { "$ref": "#/$defs/utc_datetime" },
+        { "type": "null" }
+      ]
+    },
+    "remind": {
+      "oneOf": [{ "$ref": "#/$defs/utc_datetime" }, { "type": "null" }]
+    },
+    "on_deck": { "type": "boolean" },
+    "done_when": {
+      "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }]
+    },
+    "next_action": {
+      "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }]
+    },
+    "last_worked": {
+      "$comment": "The hub writes ISO ms Z text. Legacy records hold a date. Both are accepted so an old export loads.",
+      "oneOf": [
+        { "$ref": "#/$defs/iso_ms_z" },
+        { "$ref": "#/$defs/date" },
+        { "type": "null" }
+      ]
+    },
+    "completed_on": {
+      "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }]
+    },
+    "created": { "$ref": "#/$defs/iso_ms_z" },
+    "updated": { "$ref": "#/$defs/iso_ms_z" },
+    "notion_id": {
+      "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }]
+    },
+
+    "project": {
+      "oneOf": [{ "$ref": "#/$defs/name_ref" }, { "type": "null" }]
+    },
+    "inbox": { "type": "boolean" },
+    "private": { "type": "boolean" },
+    "deleted_at": {
+      "oneOf": [{ "$ref": "#/$defs/iso_ms_z" }, { "type": "null" }]
+    },
+
+    "delegate": { "type": ["boolean", "null"], "enum": [true, null] },
+    "runner": {
+      "oneOf": [{ "$ref": "#/$defs/name_ref" }, { "type": "null" }]
+    },
+    "agent": {
+      "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }]
+    },
+    "model": {
+      "oneOf": [{ "$ref": "#/$defs/text2k" }, { "type": "null" }]
+    },
+    "column": {
+      "oneOf": [{ "$ref": "#/$defs/name_ref" }, { "type": "null" }]
+    },
+    "run_at": {
+      "oneOf": [{ "$ref": "#/$defs/iso_ms_z" }, { "type": "null" }]
+    },
+    "blocked_by": {
+      "description": "Task ids. Canonical JSON when sent as an op value: compact, sorted, unique.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/ulid" },
+      "uniqueItems": true
+    },
+    "spec_branch": {
+      "oneOf": [{ "type": "string", "minLength": 1, "maxLength": 128 }, { "type": "null" }]
+    },
+    "spec_path": {
+      "oneOf": [{ "type": "string", "minLength": 1, "maxLength": 160 }, { "type": "null" }]
+    },
+    "checks": {
+      "description": "Check names defined by the project. Canonical JSON when sent as an op value: compact, sorted, unique.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/name_ref" },
+      "uniqueItems": true
+    },
+
+    "body": { "type": "string", "maxLength": 65536 },
+    "body_rev": { "type": "integer", "minimum": 0 },
+    "rev": { "type": "integer", "minimum": 1 }
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=taskhub nftables egress IP refresh (timer)
+
+[Timer]
+# Times are UTC. Edit the zone for your host.
+OnBootSec=2min
+OnUnitActiveSec=30min
+Unit=taskhub-egress-refresh.service
+
+[Install]
+WantedBy=timers.target

@@ -194,16 +194,32 @@ done
 [ "$miss" -gt 0 ] && fail "required files missing: $miss"
 
 section "3c. git state"
+# Two groups. Before the first push (no remote): the export must be one clean commit.
+# On the machine that publishes (GATE_DENYLIST set): every commit in the history must be free of
+# private identity. CI and contributor clones skip both: a pull request may come from any author.
+PUBLISHER=0
+[ -n "${GATE_DENYLIST:-}" ] && [ -f "$GATE_DENYLIST" ] && [ "${CI:-}" != "true" ] && PUBLISHER=1
+UNPUBLISHED=0
+[ -z "$(git remote)" ] && [ "${CI:-}" != "true" ] && UNPUBLISHED=1
+if [ "$PUBLISHER" -eq 1 ] || [ "$UNPUBLISHED" -eq 1 ]; then
 cfg_email="$(git config user.email || true)"
 case "$cfg_email" in
   *@users.noreply.github.com) ok "git config user.email is a GitHub noreply address" ;;
   *) fail "git config user.email is not a GitHub noreply address" ;;
 esac
 [ -n "$(git config user.name || true)" ] && ok "git config user.name is set" || fail "git config user.name is empty"
+else
+  echo "  note: publisher checks skipped (CI or contributor clone)"
+fi
 if git rev-parse --verify HEAD >/dev/null 2>&1; then
+  if [ "$PUBLISHER" -eq 1 ]; then
+    bad_id=$(git log --format='%ae%n%ce' | sort -u | grep -c -v -E '(@users\.noreply\.github\.com|^noreply@github\.com)$' || true)
+    [ "$bad_id" -eq 0 ] && ok "history: every author and committer is a noreply address" || fail "history: $bad_id address(es) that are not GitHub noreply"
+    if git log --format=%B | grep -q -i -E 'claude\.ai|session_'; then fail "history: a commit message holds a session URL or id"; else ok "history: no session URL or id in commit messages"; fi
+  fi
+  if [ "$UNPUBLISHED" -eq 1 ]; then
   n=$(git rev-list --count HEAD)
   [ "$n" -eq 1 ] && ok "single commit" || fail "expected 1 commit, found $n"
-  [ -z "$(git remote)" ] && ok "no remote" || fail "a remote is configured"
   [ -z "$(git tag)" ] && ok "no tags" || fail "tags exist"
   [ -z "$(git branch --list | grep -v -E '^\* main$|^  main$' || true)" ] && ok "only branch main" || fail "extra branches exist"
   em=$(git log -1 --format=%ae); cm=$(git log -1 --format=%ce)
@@ -213,6 +229,9 @@ if git rev-parse --verify HEAD >/dev/null 2>&1; then
   if git log -1 --format=%B | grep -q -i -E 'co-authored-by|claude|session_|https?://'; then
     fail "commit message holds a trailer or URL (review it by hand: git log -1)"
   else ok "commit message has no trailer or URL"; fi
+  else
+    echo "  note: first-export checks skipped (a remote is configured, or CI)"
+  fi
   # Scan the COMMITTED tree, not the working tree (catches files added with git add -f).
   if [ -n "${GATE_DENYLIST:-}" ] && [ -f "$GATE_DENYLIST" ]; then
     DL="$(mktemp)"; tr -d '\r' < "$GATE_DENYLIST" | grep -v '^$' > "$DL"

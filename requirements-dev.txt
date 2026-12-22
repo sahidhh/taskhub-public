@@ -4,5 +4,6 @@ jsonschema==4.26.0
 # Optional: `th device add` and `th device rotate` print a QR code of the token when `segno` is installed.
 # Without it they print the token only. Nothing else needs it.
 segno==1.6.6
-# Optional: certifi>=2024.7.4 only helps old Windows Python builds with an outdated certificate store.
+# Tests load its CA bundle. At run time certifi is optional: it helps Windows Python builds with an outdated store.
+certifi==2026.11.20
 ruff==0.17.6

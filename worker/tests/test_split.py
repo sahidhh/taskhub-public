@@ -176,6 +176,7 @@ def test_split_handler_tier3_happy_path_with_numstat_and_oauth(tmp_path):
     secret_file_frag = "secretfile-" + secret[15:30]
     tok_file = tmp_path / "oauth.tok"
     tok_file.write_text(secret + "\n", encoding="utf-8")
+    tok_file.chmod(0o600)  # read_key refuses a file that others can read
 
     bare, base_sha = _init_bare_repo(tmp_path, with_diff_ref=("run1", secret_file_frag))
     allow = _make_allow(tmp_path, bare, auth="oauth-env", token_file=tok_file)

@@ -149,6 +149,7 @@ def test_happy_path_applies_fixture_bundle_tokenless_and_pushless(tmp_path, tier
     secret = "sk-ant-oat01-ABCDEFGHIJKLMNOPQRSTUVWXYZ012345"
     tok = tmp_path / "oauth.tok"
     tok.write_text(secret + "\n", encoding="utf-8")
+    tok.chmod(0o600)  # read_key refuses a file that others can read
     bare, work, tip = _init_repo(tmp_path, SPEC_FILES)
     state = {}
     real_lock = push_mod.bare_lock

@@ -6,4 +6,4 @@ jsonschema==4.26.0
 segno==1.6.6
 # Tests load its CA bundle. At run time certifi is optional: it helps Windows Python builds with an outdated store.
 certifi==2026.11.20
-ruff==0.17.6
+ruff==0.17.7

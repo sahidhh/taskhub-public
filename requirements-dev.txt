@@ -1,4 +1,4 @@
-pytest==9.1.1
+pytest==9.2.0
 pytest-xdist==3.8.0
 jsonschema==4.26.0
 # Optional: `th device add` and `th device rotate` print a QR code of the token when `segno` is installed.

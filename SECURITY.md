@@ -8,7 +8,7 @@ Do not open a public issue for a security problem.
 2. Select **Report a vulnerability** (GitHub private vulnerability reporting).
 3. Describe the problem, the steps to reproduce it, and the version or commit.
 
-You get a first answer within 7 days. This is a small project run by volunteers. There is no bug bounty.
+I try to give a first answer within 7 days. This is a small project with one maintainer. There is no bug bounty.
 
 ## Supported versions
 

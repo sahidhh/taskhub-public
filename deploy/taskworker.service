@@ -16,7 +16,7 @@ ExecStart=/usr/bin/python3 /opt/taskhub/worker/taskworker.py
 Restart=always
 RestartSec=10
 PrivateTmp=true
-# No NoNewPrivileges or ProtectHome here: the wrapper (T050/T051) starts the runner as user taskrun.
+# No NoNewPrivileges or ProtectHome here: the wrapper starts the runner as user taskrun.
 
 [Install]
 WantedBy=multi-user.target

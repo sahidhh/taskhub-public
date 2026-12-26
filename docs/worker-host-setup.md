@@ -125,7 +125,7 @@ table inet taskhub {
 - `18080` is the default forwarder port (`worker/forwarder.py` `DEFAULT_PORT`). Change both together.
 - The git host is not on the list: the clone has no remote.
 - IPv6: the rule table is `inet`, so the default drop covers IPv6 too. Add `ip6 daddr` rules only when the hub uses IPv6 only.
-- The worker check (`ready.py` item 5) reads `nft list ruleset` and looks for `taskrun`. That command needs root or `CAP_NET_ADMIN`. If it fails for `taskworker`, make sure the drop-in of section 4 is active (open item for T066).
+- The worker check (`ready.py` item 5) reads `nft list ruleset` and looks for `taskrun`. That command needs root or `CAP_NET_ADMIN`. If it fails for `taskworker`, make sure the drop-in of section 4 is active.
 
 ## 6. Forwarder and runner CLIs
 

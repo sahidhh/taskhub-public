@@ -156,7 +156,7 @@ This is the most serious case. The agent process holds the model credential. An 
 - File access and content access are off. External links open in the system browser, `https` only.
 - The page has a JavaScript bridge (`TaskBridge.kt`). Script in the page can create tasks, start runs and unpair.
   No bridge method that I read returns the token. **Unverified:** I did not read every bridge method body.
-- There is no CSP meta tag. See 6j.
+- `index.html` has a CSP meta tag: no network connections, and scripts from the app only. See 6j.
 
 ### Malicious plan bundle (tar or path traversal)
 
@@ -270,13 +270,10 @@ Ranked by impact. Fix the first items first.
 
 ### j. Android WebView hardening gaps (low)
 
-- **Impact:** the page `apps/android/app/src/main/assets/index.html` has no CSP meta tag. The only protection
-  against script injection is the escaping in `app.js`. `AndroidManifest.xml` sets
-  `PairActivity` to `android:exported="true"`, so another app on the device can start the pairing screen.
-  I found no handling of intent extras in that screen. **Unverified:** the full screen code.
-  Another change may fix this later. Check the current manifest.
-- **Mitigation:** add a CSP meta tag (`default-src 'self'`, no inline script). Set `PairActivity` to
-  `exported="false"` and start it from `MainActivity` only. Install the app from a source you trust.
+- **Impact:** the page has a JavaScript bridge, so script that runs in it can act as the user. Two things
+  protect it: the escaping in `app.js`, and the CSP meta tag in `apps/android/app/src/main/assets/index.html`.
+  The policy allows inline styles. `PairActivity` is not exported, so other apps cannot start the pairing screen.
+- **Mitigation:** keep both protections when you change the page. Install the app from a source you trust.
 
 ### k. The sandbox runs agent code with network access (by design)
 

@@ -29,7 +29,7 @@ The hub is the only place that writes data. Clients and workers talk to it over 
 | `hub/` | The HTTP API (`/v1`), the database migrations and the 5-minute cron job | TypeScript |
 | `cli/` | The `th` command | Python |
 | `worker/` | The daemon that claims runs and runs coding agents in a sandbox | Python |
-| `export/` | The nightly export of all tasks to a git repo, and the restore drill | Python |
+| `export/` | The nightly export of all tasks, except private ones, to a git repo, and the restore drill | Python |
 | `schema/` | One source of truth for enums, limits and test vectors. It generates code for TypeScript, Python and Kotlin | JSON, Python |
 | `apps/tui/` | The terminal kanban board | Python |
 | `apps/android/` | The Android client (a WebView and Kotlin code) | Kotlin, JavaScript |
@@ -130,7 +130,7 @@ For production, secrets and the worker host, read [docs/self-hosting.md](docs/se
 ## Tests
 
 ```bash
-python tools/check.py                              # run every package's tests, stop on the first failure
+python tools/check.py                              # run all tests except Android, stop on the first failure
 cd hub && npm run typecheck && npm test            # hub: type check and unit tests
 python -m pytest -q -n auto schema/tests cli/tests export/tests tools/tests tests
 python -m pytest -q -n auto worker/tests           # worker tests, about 5 minutes

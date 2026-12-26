@@ -40,7 +40,11 @@ class HubClientTest {
                 }
             } catch (e: Exception) { /* socket closed */ }
         }.apply { isDaemon = true; start() }
-        fun stop() = socket.close()
+        /** Waits for the accept thread: on Linux a blocked accept() can still take one connection right after close(). */
+        fun stop() {
+            socket.close()
+            thread.join(5_000)
+        }
     }
 
     private val server: Server = Server { path, h ->
